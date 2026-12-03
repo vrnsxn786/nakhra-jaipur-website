@@ -1,0 +1,36 @@
+body {
+      font-family: 'Inter', sans-serif;
+      background-color: #faf8f6;
+      color: #282c3f;
+    }
+    .font-serif-royal {
+      font-family: 'Playfair Display', serif;
+    }
+    .myntra-shadow {
+      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+    }
+    .card-hover:hover {
+      box-shadow: 0 10px 25px -5px rgba(255, 63, 108, 0.14), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+    .img-zoom-Lens {
+      transition: transform 0.35s ease;
+    }
+    .group:hover .img-zoom-Lens {
+      transform: scale(1.04);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4d5d9;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff3f6c;
+    }

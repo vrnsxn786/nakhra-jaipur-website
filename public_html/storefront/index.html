@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAKHRA JAIPUR — Authentic Pink City Ethnic Wear Store (Myntra & Meesho Style)</title>
+  <script src="js/api-client.js?v=20261130-1"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pink-100 selection:text-pink-700">
+
+  <!-- TOP PROMO TICKER (MYNTRA / MEESHO STYLE) -->
+  <div id="top-promo-ticker" class="bg-gradient-to-r from-[#8b1d41] via-[#c2185b] to-[#d84315] text-white text-xs py-2 px-4 transition-all">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span id="ticker-promo-name" class="hidden sm:inline-block bg-white/20 text-white font-extrabold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider border border-white/30">Pink City Heritage Mela</span>
+        <span id="ticker-badge-text" class="bg-amber-300 text-rose-950 font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider">Special Sale</span>
+        <span id="ticker-announcement-text">Direct from Sanganer, Bagru &amp; Johari Bazaar Artisans • Flat 40–65% OFF + Free COD!</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="applyCouponQuick('JAIPUR20')" id="ticker-btn-c1" class="underline hover:text-amber-200 font-semibold cursor-pointer">
+          Use Code: JAIPUR20 (20% OFF)
+        </button>
+        <span class="opacity-50">|</span>
+        <button type="button" onclick="applyCouponQuick('MEESHODEAL')" id="ticker-btn-c2" class="underline hover:text-amber-200 font-semibold cursor-pointer">
+          Code: MEESHODEAL (₹250 OFF)
+        </button>
+        <span class="opacity-50">|</span>
+        
+        <span class="opacity-50">|</span>
+        
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER (MYNTRA STYLE) -->
+  <header class="sticky top-0 z-30 bg-white myntra-shadow border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-6">
+          <button type="button" onclick="resetToHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff3f6c] to-[#ff7a00] flex items-center justify-center text-white font-serif-royal font-bold text-xl shadow-sm">
+              NJ
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-serif-royal font-bold text-lg sm:text-xl tracking-tight text-gray-900 group-hover:text-[#ff3f6c] transition-colors">NAKHRA JAIPUR</span>
+                
+              </div>
+              <p class="text-[11px] text-gray-500 -mt-0.5 hidden sm:block">Sanganeri • Bagru • Bandhej • Leheriya</p>
+            </div>
+          </button>
+
+          <!-- Primary Category Links (Desktop) -->
+          <nav class="hidden lg:flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-gray-700">
+            <button type="button" onclick="setCategoryFilter('ALL')" id="nav-cat-ALL" class="px-3 py-5 border-b-2 border-[#ff3f6c] text-[#ff3f6c] transition-colors">All Ethnic &amp; Home</button>
+            <button type="button" data-department="home" onclick="setCategoryFilter('Sanganeri Bedsheets')" id="nav-cat-Bedsheets" class="px-3 py-5 border-b-2 border-transparent hover:text-[#ff3f6c] transition-colors">🛏️ Sanganeri Bedsheets</button>
+            <button type="button" data-department="women" onclick="setCategoryFilter('Women Kurtas & Suits')" id="nav-cat-Women" class="px-3 py-5 border-b-2 border-transparent hover:text-[#ff3f6c] transition-colors">Kurtas &amp; Suits</button>
+            <button type="button" data-department="women" onclick="setCategoryFilter('Sarees & Lehengas')" id="nav-cat-Sarees" class="px-3 py-5 border-b-2 border-transparent hover:text-[#ff3f6c] transition-colors">Sarees &amp; Lehengas</button>
+            <button type="button" data-department="men" onclick="setCategoryFilter('Men Ethnic')" id="nav-cat-Men" class="px-3 py-5 border-b-2 border-transparent hover:text-[#ff3f6c] transition-colors">Men's Royal</button>
+            <!--<button type="button" onclick="setCategoryFilter('Jackets & Co-ords')" id="nav-cat-Jackets" class="px-3 py-5 border-b-2 border-transparent hover:text-[#ff3f6c] transition-colors">Jackets &amp; Co-ords</button> -->
+          </nav>
+        </div>
+
+        <!-- Search Bar (Myntra Style) -->
+        <div class="flex-1 max-w-md mx-2">
+          <div class="relative flex items-center">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input
+              id="search-input"
+              type="text"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Search Sanganeri kurti, Bandhani saree, Bagru kurta..."
+              class="w-full pl-10 pr-8 py-2 text-xs sm:text-sm bg-[#f5f5f6] focus:bg-white border border-transparent focus:border-pink-400 rounded-lg focus:outline-none text-gray-800 transition-all"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              onclick="clearSearchInput()"
+              class="hidden absolute right-2.5 text-gray-400 hover:text-gray-600 text-xs font-bold px-1"
+              title="Clear search"
+            >✕</button>
+          </div>
+        </div>
+
+        <!-- Right Action Icons (Admin, Studio, Orders, Wishlist, Bag) -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!--
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span class="text-[10px] font-bold mt-0.5 hidden sm:block">Admin</span>
+          </a> -->
+
+          <button type="button" onclick="openCraftGuideModal()" class="flex flex-col items-center text-gray-700 hover:text-[#ff3f6c] transition-colors px-1.5 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+            </svg>
+            <span class="text-[10px] font-bold mt-0.5 hidden sm:block">Jaipur Crafts</span>
+          </button>
+
+          <button type="button" onclick="openOrdersModal()" class="relative flex flex-col items-center text-gray-700 hover:text-[#ff3f6c] transition-colors px-1.5 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+            <span class="text-[10px] font-bold mt-0.5 hidden sm:block">Orders</span>
+            <span id="orders-count-badge" class="hidden absolute -top-0.5 right-1 bg-emerald-600 text-white text-[10px] font-bold w-4 h-4 rounded-full items-center justify-center">0</span>
+          </button>
+
+          <button type="button" onclick="openWishlistDrawer()" class="relative flex flex-col items-center text-gray-700 hover:text-[#ff3f6c] transition-colors px-1.5 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+            <span class="text-[10px] font-bold mt-0.5 hidden sm:block">Wishlist</span>
+            <span id="wishlist-count-badge" class="hidden absolute -top-0.5 right-1 bg-[#ff3f6c] text-white text-[10px] font-bold w-4 h-4 rounded-full items-center justify-center">0</span>
+          </button>
+
+          <button type="button" onclick="openCartDrawer()" class="relative flex flex-col items-center text-gray-700 hover:text-[#ff3f6c] transition-colors px-1.5 py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+            </svg>
+            <span class="text-[10px] font-bold mt-0.5 hidden sm:block">Bag</span>
+            <span id="cart-count-badge" class="
+              absolute -top-0.5 right-0.5 bg-[#ff3f6c] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow
+            ">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Category Scroll Bar -->
+      <div class="flex lg:hidden items-center gap-2 overflow-x-auto py-2 border-t border-gray-100 no-scrollbar">
+        <button type="button" onclick="setCategoryFilter('ALL')" class="mobile-cat-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-[#ff3f6c] text-white">All Ethnic &amp; Home</button>
+        <button type="button" data-department="home" onclick="setCategoryFilter('Sanganeri Bedsheets')" class="mobile-cat-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">🛏️ Bedsheets</button>
+        <button type="button" data-department="women" onclick="setCategoryFilter('Women Kurtas & Suits')" class="mobile-cat-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">Kurtas &amp; Suits</button>
+        <button type="button" data-department="women" onclick="setCategoryFilter('Sarees & Lehengas')" class="mobile-cat-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">Sarees &amp; Lehengas</button>
+        <button type="button" data-department="men" onclick="setCategoryFilter('Men Ethnic')" class="mobile-cat-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">Men's Ethnic</button>
+        <button type="button" onclick="setCategoryFilter('Jackets & Co-ords')" class="mobile-cat-pill shrink-0 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">Jackets &amp; Co-ords</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER & CRAFT HIGHLIGHTS -->
+  <section class="bg-gradient-to-r from-[#fff0f3] via-[#fff8f1] to-[#fdf2f8] border-b border-pink-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div>
+          <div id="hero-tagline-badge" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-rose-100/80 text-[#c2185b] text-xs font-bold mb-2">
+            <span>🏛️ Direct From Jaipur Karkhanas</span>
+            <span>•</span>
+            <span>100% Handcrafted Heritage</span>
+          </div>
+          <h1 id="hero-main-heading" class="font-serif-royal text-2xl sm:text-3xl font-bold text-gray-900">
+            The Royal Jaipur Ethnic Wardrobe
+          </h1>
+          <p id="hero-subtitle-desc" class="text-xs sm:text-sm text-gray-600 mt-1 max-w-2xl">
+            Shop GI-tagged Sanganeri Mulmul Kurtas, Bagru Natural Indigo Prints, Johari Bazaar Bandhani Sarees &amp; Festive Zardozi Lehengas with Myntra-grade quality checks and Meesho-style direct factory prices.
+          </p>
+        </div>
+
+        <!-- Meesho + Myntra Trust Badges -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full lg:w-auto shrink-0">
+          <div class="bg-white/90 border border-pink-100 rounded-xl p-2.5 text-center shadow-sm">
+            <div id="trust-badge-1-val" class="text-base sm:text-lg font-extrabold text-[#ff3f6c]">7 Days</div>
+            <div id="trust-badge-1-lbl" class="text-[11px] text-gray-600 font-medium">Easy Returns</div>
+          </div>
+          <div class="bg-white/90 border border-pink-100 rounded-xl p-2.5 text-center shadow-sm">
+            <div id="trust-badge-2-val" class="text-base sm:text-lg font-extrabold text-emerald-700">Free COD</div>
+            <div id="trust-badge-2-lbl" class="text-[11px] text-gray-600 font-medium">Pay on Delivery</div>
+          </div>
+          <div class="bg-white/90 border border-pink-100 rounded-xl p-2.5 text-center shadow-sm">
+            <div id="trust-badge-3-val" class="text-base sm:text-lg font-extrabold text-amber-600">Lowest ₹</div>
+            <div id="trust-badge-3-lbl" class="text-[11px] text-gray-600 font-medium">Factory Direct</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Craft Filter Pills -->
+      <div class="mt-4 pt-3 border-t border-pink-200/50 flex items-center gap-2 overflow-x-auto pb-1">
+        <span class="text-xs font-bold text-gray-500 uppercase tracking-wider shrink-0 mr-1">Filter by Craft:</span>
+        <button type="button" onclick="setCraftFilter('ALL')" id="craft-pill-ALL" class="craft-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-900 text-white transition-all">All Crafts (8)</button>
+        <button type="button" onclick="setCraftFilter('Sanganeri Block Print')" id="craft-pill-Sanganeri" class="craft-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-[#ff3f6c] transition-all">🌸 Sanganeri Block Print</button>
+        <button type="button" onclick="setCraftFilter('Bandhani & Gota Patti')" id="craft-pill-Bandhani" class="craft-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-[#ff3f6c] transition-all">✨ Bandhani &amp; Gota Patti</button>
+        <button type="button" onclick="setCraftFilter('Bagru Indigo Dabu')" id="craft-pill-Bagru" class="craft-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-[#ff3f6c] transition-all">🟦 Bagru Indigo Dabu</button>
+        <button type="button" onclick="setCraftFilter('Leheriya Festive')" id="craft-pill-Leheriya" class="craft-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-[#ff3f6c] transition-all">🌊 Leheriya Wave</button>
+        <button type="button" onclick="setCraftFilter('Zardozi & Mirror Work')" id="craft-pill-Zardozi" class="craft-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-[#ff3f6c] transition-all">👑 Zardozi &amp; Angrakha</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT: MYNTRA SIDEBAR FILTERS + PRODUCT CATALOG GRID -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Breadcrumb & Top Sort Controls -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-200">
+      <div>
+        <div class="text-xs text-gray-500">
+          Home / <span class="text-gray-700 font-medium">Rajasthan Ethnic Store</span> / <span id="active-breadcrumb" class="text-gray-900 font-bold">All Jaipur Apparel</span>
+        </div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <h2 id="catalog-heading" class="text-base sm:text-lg font-bold text-gray-900">Jaipur Ethnic Wear Collection</h2>
+          <span id="product-count-label" class="text-xs sm:text-sm text-gray-500 font-medium">- 8 items</span>
+        </div>
+      </div>
+
+      <!-- Right Controls: Sort Dropdown -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs sm:text-sm">
+          <span class="text-gray-500 font-medium">Sort by:</span>
+          <select id="sort-select" onchange="handleSortChange(this.value)" class="font-bold text-gray-900 bg-transparent focus:outline-none cursor-pointer">
+            <option value="recommended">Recommended</option>
+            <option value="popularity">Popularity (Most Reviewed)</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="discount">Better Discount</option>
+            <option value="rating">Customer Rating</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERAL SPOTLIGHT SECTION, rendered from admin-selected products -->
+    <section id="general-spotlight-section" class="hidden mt-5 bg-gradient-to-r from-amber-50 via-rose-50 to-pink-50 border border-pink-200/90 rounded-2xl p-4 sm:p-5 shadow-xs">
+      <div id="general-spotlight-content"></div>
+    </section>
+
+    <div class="mt-6 flex flex-col lg:flex-row gap-6 items-start">
+      <!-- LEFT FILTER SIDEBAR (MYNTRA STYLE) -->
+      <aside class="w-full lg:w-64 shrink-0 bg-white rounded-xl border border-gray-200 p-4 myntra-shadow">
+        <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-gray-900">Filters</span>
+          <button type="button" onclick="resetAllFilters()" class="text-xs font-bold text-[#ff3f6c] hover:underline">CLEAR ALL</button>
+        </div>
+
+        <!-- Gender / Department Filter -->
+        <div class="py-3.5 border-b border-gray-100">
+          <div class="text-xs font-bold uppercase text-gray-800 mb-2.5">Department</div>
+          <div class="space-y-1.5 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="dept-filter" value="ALL" checked onchange="setGenderFilter('ALL')" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="font-medium text-gray-700">All (Apparel &amp; Home)</span>
+            </label>
+            <label data-department="women" class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="dept-filter" value="Women" onchange="setGenderFilter('Women')" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="font-medium text-gray-700">Women's Jaipur Ethnic</span>
+            </label>
+            <label data-department="men" class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="dept-filter" value="Men" onchange="setGenderFilter('Men')" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="font-medium text-gray-700">Men's Royal Ethnic</span>
+            </label>
+            <label data-department="home" class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="dept-filter" value="Home" onchange="setGenderFilter('Home')" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="font-medium text-gray-700">🛏️ Bedsheets &amp; Home Decor</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="py-3.5 border-b border-gray-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase text-gray-800">Max Price</span>
+            <span id="price-filter-readout" class="text-xs font-extrabold text-[#ff3f6c]">Up to ₹5,000</span>
+          </div>
+          <input
+            id="price-range-slider"
+            type="range"
+            min="700"
+            max="5000"
+            step="100"
+            value="5000"
+            oninput="handleMaxPriceChange(this.value)"
+            class="w-full accent-[#ff3f6c] cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] text-gray-400 mt-1">
+            <span>₹700</span>
+            <span>₹2,500</span>
+            <span>₹5,000+</span>
+          </div>
+        </div>
+
+        <!-- Discount Range Filter -->
+        <div class="py-3.5 border-b border-gray-100">
+          <div class="text-xs font-bold uppercase text-gray-800 mb-2.5">Discount Range</div>
+          <div class="space-y-1.5 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="disc-filter" value="0" checked onchange="setDiscountFilter(0)" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="text-gray-700">All Discounts</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="disc-filter" value="40" onchange="setDiscountFilter(40)" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="text-gray-700">40% and above</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="disc-filter" value="50" onchange="setDiscountFilter(50)" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="text-gray-700">50% and above</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="disc-filter" value="60" onchange="setDiscountFilter(60)" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="text-gray-700">60% and above</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Customer Rating Filter -->
+        <div class="py-3.5">
+          <div class="text-xs font-bold uppercase text-gray-800 mb-2.5">Customer Rating</div>
+          <div class="space-y-1.5 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="rating-filter" value="0" checked onchange="setRatingFilter(0)" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="text-gray-700">All Ratings</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="rating-filter" value="4.5" onchange="setRatingFilter(4.5)" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="text-gray-700">4.5 ★ &amp; above</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="rating-filter" value="4.7" onchange="setRatingFilter(4.7)" class="text-[#ff3f6c] focus:ring-[#ff3f6c]" />
+              <span class="text-gray-700">4.7 ★ &amp; above (Top Rated)</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- PRODUCT CATALOG GRID -->
+      <section class="flex-1 w-full">
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <!-- Populated dynamically via renderCatalog() -->
+        </div>
+
+        <!-- Empty State when no filter matches -->
+        <div id="empty-catalog-state" class="hidden bg-white rounded-2xl border border-gray-200 p-10 text-center my-4">
+          <div class="text-4xl mb-3">🏜️</div>
+          <h3 class="text-lg font-bold text-gray-900">No matching Jaipur outfits found</h3>
+          <p class="text-xs text-gray-500 mt-1 max-w-md mx-auto">Try clearing your search or relaxing the price/discount filters to see all handcrafted Pink City apparel.</p>
+          <button type="button" onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-lg bg-[#ff3f6c] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#e6355f] transition-colors">
+            Reset All Filters
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- PRODUCT DETAIL MODAL (FULL MYNTRA + MEESHO EXPERIENCE) -->
+  <div id="product-detail-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div class="min-h-screen px-2 sm:px-4 py-4 sm:py-8 flex items-center justify-center">
+      <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden border border-gray-200 relative">
+        <!-- Sticky Modal Header -->
+        <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-gray-100 px-4 sm:px-6 py-3 flex items-center justify-between">
+          <div id="modal-breadcrumb" class="text-xs text-gray-500 truncate pr-4">
+            Home / Jaipur Ethnic / Product Detail
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="shareCurrentProduct()" class="px-3 py-1.5 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-1.5">
+              <span>📤 Share / Copy Details</span>
+            </button>
+            <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-rose-100 hover:text-[#ff3f6c] flex items-center justify-center font-bold text-gray-600 transition-colors" title="Close">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Body Content -->
+        <div id="product-detail-body" class="p-4 sm:p-6">
+          <!-- Populated dynamically by openProductModal(productId) -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIZE CHART MODAL (MYNTRA STYLE) -->
+  <div id="size-chart-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border border-gray-200">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div>
+          <h3 class="text-base font-bold text-gray-900">Jaipur Standard Garment Size Guide</h3>
+          <p class="text-xs text-gray-500">All measurements in Inches (Relaxed Artisan Fit)</p>
+        </div>
+        <button type="button" onclick="closeSizeChartModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      </div>
+      <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="bg-pink-50 text-[#ff3f6c] font-bold border-b border-pink-100">
+              <th class="py-2.5 px-3">Size</th>
+              <th class="py-2.5 px-3">Bust / Chest (in)</th>
+              <th class="py-2.5 px-3">Waist (in)</th>
+              <th class="py-2.5 px-3">Hip (in)</th>
+              <th class="py-2.5 px-3">Kurta Length (in)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-100 text-gray-700">
+            <tr><td class="py-2 px-3 font-bold">S</td><td class="py-2 px-3">36"</td><td class="py-2 px-3">32"</td><td class="py-2 px-3">38"</td><td class="py-2 px-3">46"</td></tr>
+            <tr><td class="py-2 px-3 font-bold">M</td><td class="py-2 px-3">38"</td><td class="py-2 px-3">34"</td><td class="py-2 px-3">40"</td><td class="py-2 px-3">46"</td></tr>
+            <tr><td class="py-2 px-3 font-bold">L</td><td class="py-2 px-3">40"</td><td class="py-2 px-3">36"</td><td class="py-2 px-3">42"</td><td class="py-2 px-3">47"</td></tr>
+            <tr><td class="py-2 px-3 font-bold">XL</td><td class="py-2 px-3">42"</td><td class="py-2 px-3">38"</td><td class="py-2 px-3">44"</td><td class="py-2 px-3">47"</td></tr>
+            <tr><td class="py-2 px-3 font-bold">XXL</td><td class="py-2 px-3">44"</td><td class="py-2 px-3">40"</td><td class="py-2 px-3">46"</td><td class="py-2 px-3">48"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900">
+        <strong>Artisan Tip:</strong> Pure Mulmul and Bagru cotton garments have a 0% shrinkage pre-wash treatment. For a relaxed ethnic silhouette, choose your true Myntra size.
+      </div>
+      <div class="mt-4 text-right">
+        <button type="button" onclick="closeSizeChartModal()" class="px-4 py-2 rounded-lg bg-gray-900 text-white text-xs font-bold">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOPPING BAG DRAWER (MYNTRA BAG + PRICE BREAKDOWN + COUPONS) -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🛍️</span>
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-gray-900">Shopping Bag</h3>
+            <p id="cart-drawer-subtitle" class="text-[11px] text-gray-500">Items direct from Jaipur artisans</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      </div>
+
+      <!-- Bag Items & Price Details Scrollable Container -->
+      <div id="cart-drawer-content" class="flex-1 overflow-y-auto p-4 space-y-4 bg-[#f5f5f6]">
+        <!-- Populated dynamically by renderCartDrawer() -->
+      </div>
+
+      <!-- Bag Footer -->
+      <div id="cart-drawer-footer" class="p-4 bg-white border-t border-gray-200">
+        <!-- Populated dynamically by renderCartDrawer() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER (MYNTRA WISHLIST) -->
+  <div id="wishlist-drawer" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-gray-900">❤️ My Wishlist</h3>
+          <p class="text-[11px] text-gray-500">Move your favorite Jaipur outfits directly to Bag</p>
+        </div>
+        <button type="button" onclick="closeWishlistDrawer()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      </div>
+      <div id="wishlist-drawer-content" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#f5f5f6]">
+        <!-- Populated dynamically by renderWishlistDrawer() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & ORDER PLACEMENT MODAL -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-gray-200">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div>
+          <h3 class="text-base font-extrabold text-gray-900">Complete Your Jaipur Order</h3>
+          <p class="text-xs text-gray-500">Fast Dispatch from Sitapura &amp; Sanganer Hub, Jaipur</p>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      </div>
+
+      <form id="checkout-form" onsubmit="submitOrderCheckout(event)" class="mt-4 space-y-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Full Name *</label>
+            <input type="text" id="chk-name" required value="Ananya Sharma" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#ff3f6c]" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Mobile Number *</label>
+            <input type="tel" id="chk-phone" required value="9876543210" pattern="[0-9]{10}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#ff3f6c]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">Pincode *</label>
+            <input type="text" id="chk-pincode" required value="122002" pattern="[0-9]{6}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#ff3f6c]" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">City &amp; State *</label>
+            <input type="text" id="chk-city" required value="Gurgaon, Haryana" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#ff3f6c]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-700 mb-1">Complete Delivery Address (House No, Building, Area) *</label>
+          <input type="text" id="chk-address" required value="Flat 402, DLF Phase 4, Near Galleria Market" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#ff3f6c]" />
+        </div>
+
+        <div class="pt-2">
+          <label class="block font-bold text-gray-700 mb-2">Payment Mode</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="border rounded-xl p-2.5 flex flex-col gap-1 cursor-pointer bg-pink-50/50 border-[#ff3f6c]">
+              <input type="radio" name="pay-mode" value="UPI (PhonePe / GPay)" checked class="text-[#ff3f6c]" />
+              <span class="font-bold text-gray-900">⚡ Instant UPI</span>
+              <span class="text-[10px] text-emerald-700 font-semibold">Extra ₹50 OFF Active</span>
+            </label>
+            <label class="border border-gray-200 rounded-xl p-2.5 flex flex-col gap-1 cursor-pointer hover:border-gray-300">
+              <input type="radio" name="pay-mode" value="Cash on Delivery (COD)" class="text-[#ff3f6c]" />
+              <span class="font-bold text-gray-900">💵 Cash on Delivery</span>
+              <span class="text-[10px] text-gray-500">Pay at Doorstep</span>
+            </label>
+            <label class="border border-gray-200 rounded-xl p-2.5 flex flex-col gap-1 cursor-pointer hover:border-gray-300">
+              <input type="radio" name="pay-mode" value="Credit / Debit Card" class="text-[#ff3f6c]" />
+              <span class="font-bold text-gray-900">💳 Card / EMI</span>
+              <span class="text-[10px] text-gray-500">Zero Cost EMI</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="checkout-summary-box" class="bg-gray-50 rounded-xl p-3 border border-gray-200 flex items-center justify-between mt-3">
+          <div>
+            <div class="text-[11px] text-gray-500">Total Payable Amount</div>
+            <div id="checkout-payable-amt" class="text-lg font-extrabold text-gray-900">₹0</div>
+          </div>
+          <button type="submit" class="px-6 py-3 rounded-xl bg-[#ff3f6c] hover:bg-[#e6355f] text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition-all">
+            Confirm &amp; Place Order →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ORDERS & TRACKING MODAL -->
+  <div id="orders-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-gray-200 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div>
+          <h3 class="text-base font-extrabold text-gray-900">📦 My Orders &amp; Live Tracking</h3>
+          <p class="text-xs text-gray-500">Track shipments from Jaipur Artisan Hub</p>
+        </div>
+        <button type="button" onclick="closeOrdersModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      </div>
+      <div id="orders-modal-content" class="flex-1 overflow-y-auto py-4 space-y-3">
+        <!-- Populated dynamically by renderOrdersModal() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JAIPUR CRAFTS HERITAGE GUIDE MODAL -->
+  <div id="craft-guide-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-gray-200">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div>
+          <h3 class="font-serif-royal text-lg font-bold text-gray-900">🏛️ Authentic Jaipur Textile Craft Guide</h3>
+          <p class="text-xs text-gray-500">Every piece on Nakhra Jaipur is sourced from certified artisan clusters</p>
+        </div>
+        <button type="button" onclick="closeCraftGuideModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-xs">
+        <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-100">
+          <div class="font-bold text-[#c2185b] text-sm">🌸 Sanganeri Hand-Block Print</div>
+          <p class="text-gray-600 mt-1">Carved teakwood blocks stamped by hand on soft ivory/pastel pure Mulmul cotton along the banks of Sanganer. Known for delicate floral butis.</p>
+          <button type="button" onclick="filterFromCraftModal('Sanganeri Block Print')" class="mt-2 text-[#ff3f6c] font-bold underline">Shop Sanganeri →</button>
+        </div>
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+          <div class="font-bold text-indigo-900 text-sm">🟦 Bagru Natural Indigo &amp; Dabu</div>
+          <p class="text-gray-600 mt-1">Ancient mud-resist (Dabu) printing from Bagru village (30 km from Jaipur) dyed in natural fermented indigo vats and pomegranate rind.</p>
+          <button type="button" onclick="filterFromCraftModal('Bagru Indigo Dabu')" class="mt-2 text-indigo-700 font-bold underline">Shop Bagru Indigo →</button>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+          <div class="font-bold text-amber-900 text-sm">✨ Bandhani &amp; Gota Patti</div>
+          <p class="text-gray-600 mt-1">Thousands of tiny fingernail-tied knots (Bandhej) paired with Johari Bazaar's signature gold ribbon applique (Gota Patti) work.</p>
+          <button type="button" onclick="filterFromCraftModal('Bandhani & Gota Patti')" class="mt-2 text-amber-800 font-bold underline">Shop Bandhani →</button>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+          <div class="font-bold text-emerald-900 text-sm">🌊 Leheriya &amp; Royal Zardozi</div>
+          <p class="text-gray-600 mt-1">Diagonal wave tie-dye celebrating Teej &amp; Gangaur festivals in Jaipur, alongside royal metallic Zardozi &amp; mirror embroidery.</p>
+          <button type="button" onclick="filterFromCraftModal('Leheriya Festive')" class="mt-2 text-emerald-800 font-bold underline">Shop Leheriya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULAR ARCHITECTURE INSPECTOR MODAL -->
+  <div id="modules-arch-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-gray-200">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div>
+          <h3 class="text-base font-extrabold text-gray-900">🧩 Modular Project Architecture (Multi-File Structure)</h3>
+          <p class="text-xs text-gray-500">Each feature is separated into its own dedicated module for easy updates</p>
+        </div>
+        <button type="button" onclick="closeModulesArchitectureModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600">✕</button>
+      </div>
+      <div class="mt-4 space-y-2.5 text-xs">
+        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-[#ff3f6c]">1. index.html &amp; css/styles.css</span>
+            <p class="text-gray-600 mt-0.5">Main responsive layout shell, sticky header, sidebar filter markup, drawer containers, and custom animations.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 font-semibold shrink-0">UI Shell</span>
+        </div>
+        <div class="p-3 rounded-xl bg-pink-50/60 border border-pink-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-[#c2185b]">2. js/data-catalog.js (window.CatalogDataModule)</span>
+            <p class="text-gray-600 mt-0.5">Contains <code>PRODUCTS</code> array, prices, MRP, discounts, seller info, specifications, size chart measurements, and <code>COUPONS</code>.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-pink-100 text-[#c2185b] font-semibold shrink-0">Data Layer</span>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-amber-900">3. js/state-store.js (window.StateStoreModule)</span>
+            <p class="text-gray-600 mt-0.5">Central reactive <code>state</code> object, filter matcher (<code>getFilteredProducts</code>), toast notification engine, and live badge counters.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold shrink-0">State Store</span>
+        </div>
+        <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-indigo-900">4. js/catalog-module.js (window.CatalogModule)</span>
+            <p class="text-gray-600 mt-0.5">Renders the product catalog grid, price &amp; UPI badges underneath cards, quick size pills, search bar, and sidebar filter handlers.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-semibold shrink-0">Catalog Module</span>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-emerald-900">5. js/product-detail-module.js (window.ProductDetailModule)</span>
+            <p class="text-gray-600 mt-0.5">Myntra/Meesho product detail modal, multi-angle print zoom, pincode delivery checker, size guide modal, and customer reviews.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold shrink-0">PDP Module</span>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-rose-900">6. js/wishlist-module.js (window.WishlistModule)</span>
+            <p class="text-gray-600 mt-0.5">Independent Wishlist toggle logic, Wishlist slide-over drawer, and one-click Move to Bag action.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-900 font-semibold shrink-0">Wishlist Module</span>
+        </div>
+        <div class="p-3 rounded-xl bg-teal-50/60 border border-teal-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-teal-900">7. js/cart-checkout-module.js</span>
+            <p class="text-gray-600 mt-0.5">Shopping Bag drawer, coupon engine, Myntra price breakdown, address/payment checkout modal, and live order tracking.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-900 font-semibold shrink-0">Cart &amp; Checkout</span>
+        </div>
+        <div class="p-3 rounded-xl bg-purple-50/60 border border-purple-200 flex items-start justify-between gap-3">
+          <div>
+            <span class="font-mono font-bold text-purple-900">8. js/promotions-module.js (window.PromotionsModule)</span>
+            <p class="text-gray-600 mt-0.5">Manages active promotion / campaign names, top ticker announcements, hero copy, and trust badges.</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-semibold shrink-0">Promotions</span>
+        </div>
+      </div>
+      <div class="mt-4 text-right">
+        <button type="button" onclick="closeModulesArchitectureModal()" class="px-4 py-2 rounded-lg bg-gray-900 text-white text-xs font-bold">Close Inspector</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-gray-200 mt-12 py-8 text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="font-serif-royal font-bold text-gray-900 text-sm">NAKHRA JAIPUR</span> — Direct Artisan Marketplace • Bapu Bazaar, Johari Bazaar &amp; Sanganer, Jaipur (Rajasthan)
+      </div>
+      <div class="flex items-center gap-4">
+        <span>100% Original Handblock</span>
+        <span>•</span>
+        <span>7-Day Hassle-Free Return</span>
+        <span>•</span>
+        <span>Cash On Delivery Available</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODULAR APPLICATION SCRIPTS -->
+  <script src="js/data-catalog.js?v=20261201-1"></script>
+  <script src="js/state-store.js?v=20261201-1"></script>
+  <script src="js/promotions-module.js"></script>
+  <script src="js/catalog-module.js?v=20261201-2"></script>
+  <script src="js/wishlist-module.js"></script>
+  <script src="js/product-detail-module.js"></script>
+  <script src="js/cart-checkout-module.js?v=20261130-2"></script>
+  <script src="js/app-init.js?v=20261201-1"></script>
+</body>
+</html>
