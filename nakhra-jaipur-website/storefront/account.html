@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — NAKHRA JAIPUR</title>
+  <script src="js/api-client.js?v=20261208-25"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261206-14" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#f5f5f6] text-gray-800">
+
+  <!-- TOP ACCOUNT HEADER -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#ff3f6c] to-[#ff7a00] flex items-center justify-center text-white font-serif-royal font-bold text-lg sm:text-xl shadow-sm shrink-0">
+          NJ
+        </div>
+        <div class="min-w-0">
+          <span class="font-serif-royal font-bold text-base sm:text-xl tracking-tight text-gray-900 group-hover:text-[#ff3f6c] transition-colors truncate block">NAKHRA JAIPUR</span>
+          <p class="text-[11px] text-gray-500 -mt-0.5 hidden sm:block">Customer Account &amp; Preferences</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="index.html" class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-gray-300 bg-white text-gray-700 hover:border-[#ff3f6c] hover:text-[#ff3f6c] text-xs font-bold transition-colors whitespace-nowrap">
+          ← <span class="hidden sm:inline">Back to</span> Store
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- 1. LOGIN REQUIRED GATE -->
+    <section id="acct-login-gate" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-7 sm:p-9 text-center border border-pink-100 shadow-lg my-6">
+      <div class="text-4xl mb-3">👤</div>
+      <h1 class="font-serif-royal text-2xl font-bold text-gray-900">Sign In to Your Account</h1>
+      <p class="text-xs text-gray-500 mt-2">View your profile, track orders, manage saved delivery addresses, wishlist items, and account security.</p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <a href="index.html" class="px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50">
+          ← Back to Store
+        </a>
+        <a href="login.html?redirect=account.html" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff3f6c] to-[#ff7a00] text-white text-xs font-extrabold uppercase tracking-wider shadow-md hover:brightness-105">
+          Sign In / Register →
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. AUTHENTICATED USER ACCOUNT DASHBOARD -->
+    <div id="acct-dashboard" class="hidden flex flex-col lg:flex-row gap-5 sm:gap-6 items-start">
+
+      <!-- LEFT SIDEBAR MENU (Modular & Extensible) -->
+      <aside class="w-full lg:w-72 shrink-0 space-y-4">
+        <!-- User Summary Card -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-2xs flex items-center gap-3.5">
+          <div id="acct-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#ff3f6c] to-[#ff7a00] text-white font-extrabold text-xl flex items-center justify-center uppercase shrink-0 shadow-sm">
+            U
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#ff3f6c]">Nakhra Member</div>
+            <h1 id="acct-sidebar-name" class="text-sm sm:text-base font-extrabold text-gray-900 truncate">Customer</h1>
+            <p id="acct-sidebar-email" class="text-[11px] text-gray-500 truncate"></p>
+          </div>
+        </div>
+
+        <!-- Extensible Account Menu -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-2.5 sm:p-3 shadow-2xs space-y-2">
+          <nav id="account-sidebar-nav" class="flex lg:flex-col gap-1.5 lg:gap-1 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0"></nav>
+
+          <div class="pt-2 border-t border-gray-100">
+            <button
+              type="button"
+              onclick="handleAccountLogout()"
+              class="w-full flex items-center justify-center lg:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 text-xs font-extrabold transition-colors cursor-pointer"
+            >
+              <span>🚪</span>
+              <span>Logout from Account</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT SECTION CONTENT -->
+      <section class="flex-1 w-full min-w-0 space-y-5">
+
+        <!-- SECTION A: PROFILE & DETAILS -->
+        <div id="acct-section-profile" class="space-y-5">
+          <!-- Summary Stats -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+            <button type="button" onclick="switchAccountSection('orders')" class="bg-white rounded-2xl border border-gray-200 p-3.5 sm:p-4 text-left hover:border-[#ff3f6c] transition-colors shadow-2xs cursor-pointer">
+              <div class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Orders</div>
+              <div id="stat-orders-count" class="text-xl sm:text-2xl font-extrabold text-gray-900 mt-1">0</div>
+              <div class="text-[10px] text-[#ff3f6c] font-bold mt-0.5">View History →</div>
+            </button>
+            <button type="button" onclick="switchAccountSection('wishlist')" class="bg-white rounded-2xl border border-gray-200 p-3.5 sm:p-4 text-left hover:border-[#ff3f6c] transition-colors shadow-2xs cursor-pointer">
+              <div class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Wishlist</div>
+              <div id="stat-wishlist-count" class="text-xl sm:text-2xl font-extrabold text-gray-900 mt-1">0</div>
+              <div class="text-[10px] text-[#ff3f6c] font-bold mt-0.5">Saved Items →</div>
+            </button>
+            <button type="button" onclick="switchAccountSection('addresses')" class="bg-white rounded-2xl border border-gray-200 p-3.5 sm:p-4 text-left hover:border-[#ff3f6c] transition-colors shadow-2xs cursor-pointer">
+              <div class="text-[10px] sm:text-xs font-bold text-gray-500 uppercase">Addresses</div>
+              <div id="stat-addresses-count" class="text-xl sm:text-2xl font-extrabold text-gray-900 mt-1">0</div>
+              <div class="text-[10px] text-[#ff3f6c] font-bold mt-0.5">Manage →</div>
+            </button>
+          </div>
+
+          <!-- Profile Edit Card -->
+          <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+              <div>
+                <h2 class="text-base font-extrabold text-gray-900">👤 Personal Profile</h2>
+                <p class="text-xs text-gray-500">Keep your name, mobile, and city updated for faster checkout</p>
+              </div>
+              <span id="acct-member-since" class="text-[11px] font-semibold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full"></span>
+            </div>
+
+            <form onsubmit="handleProfileSave(event)" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="prof-name" class="block font-bold text-gray-700 mb-1">Full Name *</label>
+                  <input type="text" id="prof-name" required minlength="2" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+                </div>
+                <div>
+                  <label for="prof-email" class="block font-bold text-gray-700 mb-1">Email Address</label>
+                  <input type="email" id="prof-email" readonly class="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl bg-gray-100 text-gray-500 cursor-not-allowed" />
+                </div>
+                <div>
+                  <label for="prof-phone" class="block font-bold text-gray-700 mb-1">Mobile Number *</label>
+                  <input type="tel" id="prof-phone" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+                </div>
+                <div>
+                  <label for="prof-city" class="block font-bold text-gray-700 mb-1">City &amp; State</label>
+                  <input type="text" id="prof-city" placeholder="e.g. Jaipur, Rajasthan" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+                <button type="submit" id="prof-save-btn" class="px-5 py-2.5 rounded-xl bg-[#ff3f6c] hover:bg-[#e6355f] text-white font-extrabold text-xs uppercase tracking-wider shadow-sm transition-all cursor-pointer">
+                  Save Profile Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SECTION B: MY ORDERS -->
+        <div id="acct-section-orders" class="hidden bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+            <div>
+              <h2 class="text-base font-extrabold text-gray-900">📦 My Orders &amp; Live Tracking</h2>
+              <p class="text-xs text-gray-500">All orders placed from your Nakhra Jaipur account</p>
+            </div>
+            <button type="button" onclick="loadAccountOrders()" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 cursor-pointer">
+              ↻ Refresh Orders
+            </button>
+          </div>
+          <div id="acct-orders-list" class="space-y-3 text-xs"></div>
+        </div>
+
+        <!-- SECTION C: SAVED ADDRESSES -->
+        <div id="acct-section-addresses" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+              <div>
+                <h2 class="text-base font-extrabold text-gray-900">📍 Saved Delivery Addresses</h2>
+                <p class="text-xs text-gray-500">Manage shipping &amp; billing addresses saved to your account</p>
+              </div>
+              <button type="button" id="acct-change-default-btn" onclick="openDefaultAddressModal()" class="hidden px-3 py-1.5 rounded-lg bg-pink-50 text-[#ff3f6c] border border-pink-200 text-xs font-bold hover:bg-[#ff3f6c] hover:text-white transition-colors cursor-pointer">
+                Choose Default Address
+              </button>
+            </div>
+            <div id="acct-default-prompt-banner" class="hidden p-3.5 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2"></div>
+            <div id="acct-addresses-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+          </div>
+
+          <form onsubmit="handleAddAddress(event)" class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-3 text-xs">
+            <h3 class="text-sm font-extrabold text-gray-900 pb-2 border-b border-gray-100">+ Add New Address</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Address Label</label>
+                <select id="addr-label" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-gray-50">
+                  <option value="Home">🏠 Home</option>
+                  <option value="Work">🏢 Work / Office</option>
+                  <option value="Family">👨‍👩‍👧 Family</option>
+                  <option value="Other">📍 Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Recipient Name *</label>
+                <input type="text" id="addr-name" required placeholder="Full Name" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Mobile Number *</label>
+                <input type="tel" id="addr-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-gray-700 mb-1">Street / House / Area *</label>
+                <input type="text" id="addr-line" required placeholder="House No, Building, Street, Area" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Pincode *</label>
+                <input type="text" id="addr-pincode" required pattern="[0-9]{6}" maxlength="6" placeholder="302001" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">City &amp; State *</label>
+                <input type="text" id="addr-city" required placeholder="e.g. Jaipur, Rajasthan" class="w-full px-3 py-2 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div class="flex flex-col sm:items-end gap-2">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-gray-700 cursor-pointer select-none">
+                  <input type="checkbox" id="addr-make-default" class="w-4 h-4 accent-[#ff3f6c]" />
+                  <span>Set as Default Shipping Address</span>
+                </label>
+                <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gray-900 hover:bg-[#ff3f6c] text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors">
+                  Save Address →
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- SECTION D: MY WISHLIST -->
+        <div id="acct-section-wishlist" class="hidden bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+            <div>
+              <h2 class="text-base font-extrabold text-gray-900">❤️ My Saved Wishlist</h2>
+              <p class="text-xs text-gray-500">Your favorite Jaipur ethnic styles saved in database</p>
+            </div>
+            <a href="index.html" class="px-3.5 py-1.5 rounded-lg bg-pink-50 text-[#ff3f6c] border border-pink-200 text-xs font-bold hover:bg-[#ff3f6c] hover:text-white transition-colors">
+              Browse Store →
+            </a>
+          </div>
+          <div id="acct-wishlist-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+        </div>
+
+        <!-- SECTION E: SECURITY, PASSWORD & LOGOUT -->
+        <div id="acct-section-security" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-4">
+            <div class="pb-3 border-b border-gray-100">
+              <h2 class="text-base font-extrabold text-gray-900">🔐 Change Account Password</h2>
+              <p class="text-xs text-gray-500">Update your password regularly to keep your account secure</p>
+            </div>
+
+            <form onsubmit="handlePasswordChange(event)" class="space-y-3.5 text-xs max-w-md">
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Current Password *</label>
+                <input type="password" id="sec-current-pass" required class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">New Password (min 6 characters) *</label>
+                <input type="password" id="sec-new-pass" required minlength="6" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div>
+                <label class="block font-bold text-gray-700 mb-1">Confirm New Password *</label>
+                <input type="password" id="sec-confirm-pass" required minlength="6" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <button type="submit" id="sec-save-btn" class="px-5 py-2.5 rounded-xl bg-gray-900 hover:bg-[#ff3f6c] text-white font-extrabold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                Update Password
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 sm:p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-sm font-extrabold text-rose-900">🚪 Sign Out of Nakhra Jaipur</h3>
+              <p class="text-xs text-gray-600 mt-0.5">Safely log out of your customer session on this browser.</p>
+            </div>
+            <button type="button" onclick="handleAccountLogout()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold uppercase tracking-wider shadow-sm cursor-pointer shrink-0">
+              Logout Now →
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- DEFAULT ADDRESS SELECTION PROMPT MODAL (Shown when >1 saved address exists) -->
+  <div id="default-address-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-pink-100 space-y-4">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-gray-100">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-pink-50 text-[#ff3f6c] text-[10px] font-extrabold uppercase">Multiple Addresses Found</span>
+          <h3 class="text-base font-extrabold text-gray-900 mt-1">Select Default Shipping Address</h3>
+          <p class="text-xs text-gray-500">Which address should auto-fill when you click Place Order on checkout?</p>
+        </div>
+        <button type="button" onclick="closeDefaultAddressModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center font-bold text-gray-600 shrink-0">✕</button>
+      </div>
+      <div id="default-address-options" class="space-y-2.5 max-h-72 overflow-y-auto text-xs"></div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-gray-100">
+        <button type="button" onclick="closeDefaultAddressModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold text-gray-700 hover:bg-gray-50 cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="confirmDefaultAddressModal()" class="px-5 py-2 rounded-xl bg-[#ff3f6c] hover:bg-[#e6355f] text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">
+          Save Default Address
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script src="js/data-catalog.js?v=20261207-20"></script>
+  <script>
+    // Modular Account Menu Configuration — add new account sections here anytime
+    const ACCOUNT_SECTIONS = [
+      { id: 'profile', label: 'My Profile', icon: '👤' },
+      { id: 'orders', label: 'My Orders', icon: '📦' },
+      { id: 'addresses', label: 'Saved Addresses', icon: '📍' },
+      { id: 'wishlist', label: 'My Wishlist', icon: '❤️' },
+      { id: 'security', label: 'Security & Password', icon: '🔐' }
+    ];
+
+    let activeSection = 'profile';
+    let currentUserProfile = null;
+    let savedAddresses = [];
+    let accountOrders = [];
+    let accountWishlistIds = [];
+
+    function showAccountToast(msg, label = 'ACCOUNT') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'bg-gray-900 text-white px-4 py-2.5 rounded-xl shadow-lg border border-pink-500/30 text-xs max-w-xs pointer-events-auto';
+      el.innerHTML = `<span class="text-[#ff3f6c] font-extrabold uppercase mr-1.5">[${label}]</span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function renderAccountNav() {
+      const nav = document.getElementById('account-sidebar-nav');
+      if (!nav) return;
+      nav.innerHTML = ACCOUNT_SECTIONS.map(sec => {
+        const isActive = sec.id === activeSection;
+        return `
+          <button
+            type="button"
+            onclick="switchAccountSection('${sec.id}')"
+            class="shrink-0 lg:w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+              isActive
+                ? 'bg-[#ff3f6c] text-white shadow-xs'
+                : 'text-gray-700 hover:bg-rose-50 hover:text-[#ff3f6c]'
+            }"
+          >
+            <span>${sec.icon}</span>
+            <span>${sec.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchAccountSection(sectionId) {
+      if (!ACCOUNT_SECTIONS.some(s => s.id === sectionId)) {
+        sectionId = 'profile';
+      }
+      activeSection = sectionId;
+      renderAccountNav();
+      ACCOUNT_SECTIONS.forEach(s => {
+        const el = document.getElementById(`acct-section-${s.id}`);
+        if (el) el.classList.toggle('hidden', s.id !== sectionId);
+      });
+      if (sectionId === 'addresses' && savedAddresses.length > 1 && !savedAddresses.some(a => a && a.is_default)) {
+        openDefaultAddressModal();
+      }
+    }
+
+    function populateProfileUI(user) {
+      currentUserProfile = user;
+      const name = String(user.full_name || 'Customer').trim();
+      document.getElementById('acct-avatar').textContent = name.charAt(0).toUpperCase() || 'U';
+      document.getElementById('acct-sidebar-name').textContent = name;
+      document.getElementById('acct-sidebar-email').textContent = user.email || '';
+      document.getElementById('prof-name').value = name;
+      document.getElementById('prof-email').value = user.email || '';
+      document.getElementById('prof-phone').value = user.phone || '';
+      document.getElementById('prof-city').value = user.city || '';
+
+      const memberSinceEl = document.getElementById('acct-member-since');
+      if (memberSinceEl) {
+        memberSinceEl.textContent = user.created_at
+          ? `Member since ${new Date(user.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}`
+          : 'Verified Member';
+      }
+
+      savedAddresses = Array.isArray(user.saved_addresses) ? user.saved_addresses : [];
+      document.getElementById('stat-addresses-count').textContent = String(savedAddresses.length);
+      renderSavedAddresses();
+
+      // Prefill add-address defaults cleanly
+      if (!document.getElementById('addr-name').value) document.getElementById('addr-name').value = name;
+      if (!document.getElementById('addr-phone').value) document.getElementById('addr-phone').value = user.phone || '';
+      if (!document.getElementById('addr-city').value) document.getElementById('addr-city').value = user.city || '';
+    }
+
+    async function handleProfileSave(e) {
+      e.preventDefault();
+      const btn = document.getElementById('prof-save-btn');
+      const full_name = document.getElementById('prof-name').value.trim();
+      const phone = document.getElementById('prof-phone').value.trim();
+      const city = document.getElementById('prof-city').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const res = await NakhraAPI.updateUserProfile({ full_name, phone, city });
+        if (res && res.user) {
+          NakhraAPI.setUserSession(NakhraAPI.getUserToken(), res.user);
+          populateProfileUI({ ...currentUserProfile, ...res.user });
+          showAccountToast('Profile updated and saved to your account.', 'SAVED');
+        }
+      } catch (err) {
+        showAccountToast(err.message || 'Failed to update profile.', 'ERROR');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Profile Changes';
+      }
+    }
+
+    function renderSavedAddresses() {
+      const container = document.getElementById('acct-addresses-list');
+      const promptBanner = document.getElementById('acct-default-prompt-banner');
+      const changeBtn = document.getElementById('acct-change-default-btn');
+      document.getElementById('stat-addresses-count').textContent = String(savedAddresses.length);
+
+      const defaultIdx = savedAddresses.findIndex(a => a && a.is_default);
+      if (changeBtn) {
+        changeBtn.classList.toggle('hidden', savedAddresses.length <= 1);
+      }
+
+      if (promptBanner) {
+        if (savedAddresses.length > 1) {
+          promptBanner.classList.remove('hidden');
+          if (defaultIdx >= 0) {
+            const def = savedAddresses[defaultIdx];
+            promptBanner.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-950 text-xs flex flex-wrap items-center justify-between gap-2';
+            promptBanner.innerHTML = `
+              <div>
+                <span class="font-extrabold">✓ Default Shipping Address (${def.label || 'Home'}):</span>
+                <span class="ml-1">${def.line || ''}, ${def.city || ''} - ${def.pincode || ''}</span>
+              </div>
+              <button type="button" onclick="openDefaultAddressModal()" class="px-3 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-bold hover:bg-emerald-100 cursor-pointer shrink-0">
+                Change Default
+              </button>
+            `;
+          } else {
+            promptBanner.className = 'p-3.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 text-xs flex flex-wrap items-center justify-between gap-2';
+            promptBanner.innerHTML = `
+              <div>
+                <span class="font-extrabold">⚠️ Select Your Default Address:</span>
+                <span class="ml-1">You have ${savedAddresses.length} saved addresses. Pick one to auto-fill at checkout.</span>
+              </div>
+              <button type="button" onclick="openDefaultAddressModal()" class="px-3 py-1 rounded-lg bg-[#ff3f6c] text-white font-bold hover:bg-[#e6355f] cursor-pointer shrink-0">
+                Choose Default →
+              </button>
+            `;
+          }
+        } else {
+          promptBanner.classList.add('hidden');
+        }
+      }
+
+      if (!container) return;
+
+      if (savedAddresses.length === 0) {
+        container.innerHTML = `<div class="sm:col-span-2 p-6 rounded-xl bg-gray-50 border border-gray-200 text-center text-gray-500">No saved delivery addresses yet. Add one below for quick checkout.</div>`;
+        return;
+      }
+
+      container.innerHTML = savedAddresses.map((a, idx) => {
+        const isDef = Boolean(a && a.is_default) || (savedAddresses.length === 1 && idx === 0);
+        return `
+          <div class="p-4 rounded-xl border ${isDef ? 'border-[#ff3f6c] bg-rose-50/40 ring-1 ring-[#ff3f6c]/20' : 'border-gray-200 bg-gray-50/70'} flex flex-col justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full bg-pink-100 text-[#ff3f6c] text-[10px] font-extrabold uppercase">${a.label || 'Home'}</span>
+                  ${isDef ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">✓ Default</span>' : ''}
+                </div>
+                <button type="button" onclick="handleDeleteAddress(${idx})" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">Delete</button>
+              </div>
+              <div class="font-extrabold text-gray-900 pt-1">${a.name || ''}</div>
+              <div class="text-gray-600">${a.line || ''}</div>
+              <div class="text-gray-700 font-semibold">${a.city || ''} - ${a.pincode || ''}</div>
+              <div class="text-gray-500">Mobile: ${a.phone || ''}</div>
+            </div>
+            ${!isDef ? `
+              <div class="pt-2 border-t border-gray-200/80">
+                <button type="button" onclick="setDefaultAddress(${idx})" class="w-full py-1.5 px-3 rounded-lg bg-white hover:bg-[#ff3f6c] text-gray-800 hover:text-white border border-gray-300 hover:border-[#ff3f6c] text-[11px] font-bold transition-colors cursor-pointer">
+                  Set as Default Address
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function persistSavedAddresses(updatedList, toastMsg, toastLabel = 'ADDRESS') {
+      try {
+        const res = await NakhraAPI.updateUserProfile({ saved_addresses: updatedList });
+        if (res && res.user) {
+          savedAddresses = Array.isArray(res.user.saved_addresses) ? res.user.saved_addresses : updatedList;
+          NakhraAPI.setUserSession(NakhraAPI.getUserToken(), res.user);
+          renderSavedAddresses();
+          if (toastMsg) showAccountToast(toastMsg, toastLabel);
+          return true;
+        }
+      } catch (err) {
+        showAccountToast(err.message || 'Could not update addresses.', 'ERROR');
+      }
+      return false;
+    }
+
+    async function setDefaultAddress(idx) {
+      const updated = savedAddresses.map((addr, i) => ({
+        ...addr,
+        is_default: i === idx
+      }));
+      await persistSavedAddresses(updated, 'Default shipping address updated for checkout.', 'DEFAULT ADDRESS');
+    }
+
+    function openDefaultAddressModal() {
+      const modal = document.getElementById('default-address-modal');
+      const optsEl = document.getElementById('default-address-options');
+      if (!modal || !optsEl || savedAddresses.length === 0) return;
+
+      const currentDefIdx = savedAddresses.findIndex(a => a && a.is_default);
+      const selectedIdx = currentDefIdx >= 0 ? currentDefIdx : 0;
+
+      optsEl.innerHTML = savedAddresses.map((a, idx) => `
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${idx === selectedIdx ? 'border-[#ff3f6c] bg-pink-50/50' : 'border-gray-200 hover:border-pink-300'}">
+          <input type="radio" name="default-addr-choice" value="${idx}" ${idx === selectedIdx ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[#ff3f6c]" />
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full bg-pink-100 text-[#ff3f6c] text-[10px] font-extrabold uppercase">${a.label || 'Home'}</span>
+              <strong class="text-gray-900">${a.name || ''}</strong>
+              ${a.is_default ? '<span class="text-[10px] font-extrabold text-emerald-700">(Current Default)</span>' : ''}
+            </div>
+            <div class="text-gray-600 mt-1">${a.line || ''}, ${a.city || ''} - ${a.pincode || ''}</div>
+            <div class="text-gray-500 text-[11px]">Mobile: ${a.phone || ''}</div>
+          </div>
+        </label>
+      `).join('');
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeDefaultAddressModal() {
+      const modal = document.getElementById('default-address-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function confirmDefaultAddressModal() {
+      const checked = document.querySelector('input[name="default-addr-choice"]:checked');
+      const idx = checked ? Number(checked.value) : 0;
+      closeDefaultAddressModal();
+      await setDefaultAddress(idx);
+    }
+
+    async function handleAddAddress(e) {
+      e.preventDefault();
+      const makeDefaultChecked = Boolean(document.getElementById('addr-make-default')?.checked);
+      const shouldSetDefault = savedAddresses.length === 0 || makeDefaultChecked;
+
+      const newAddr = {
+        label: document.getElementById('addr-label').value || 'Home',
+        name: document.getElementById('addr-name').value.trim(),
+        phone: document.getElementById('addr-phone').value.trim(),
+        line: document.getElementById('addr-line').value.trim(),
+        city: document.getElementById('addr-city').value.trim(),
+        pincode: document.getElementById('addr-pincode').value.trim(),
+        is_default: shouldSetDefault
+      };
+
+      const baseExisting = shouldSetDefault
+        ? savedAddresses.map(a => ({ ...a, is_default: false }))
+        : savedAddresses.map(a => ({ ...a }));
+      const updated = [newAddr, ...baseExisting];
+
+      const ok = await persistSavedAddresses(updated, 'New delivery address saved.', 'ADDRESS');
+      if (ok) {
+        document.getElementById('addr-line').value = '';
+        document.getElementById('addr-pincode').value = '';
+        const chk = document.getElementById('addr-make-default');
+        if (chk) chk.checked = false;
+
+        // If user now has more than 1 saved address and didn't explicitly set this one as default, prompt to confirm default
+        if (savedAddresses.length > 1 && !makeDefaultChecked) {
+          openDefaultAddressModal();
+        }
+      }
+    }
+
+    async function handleDeleteAddress(idx) {
+      let updated = savedAddresses.filter((_, i) => i !== idx);
+      if (updated.length > 0 && !updated.some(a => a && a.is_default)) {
+        updated[0] = { ...updated[0], is_default: true };
+      }
+      await persistSavedAddresses(updated, 'Address removed.', 'ADDRESS');
+    }
+
+    async function loadAccountOrders() {
+      const listEl = document.getElementById('acct-orders-list');
+      if (listEl) listEl.innerHTML = `<div class="p-6 text-center text-gray-400">Loading your orders...</div>`;
+      try {
+        const rows = await NakhraAPI.getUserOrders();
+        accountOrders = Array.isArray(rows) ? rows : [];
+      } catch (e) {
+        accountOrders = [];
+      }
+      document.getElementById('stat-orders-count').textContent = String(accountOrders.length);
+      if (!listEl) return;
+
+      if (accountOrders.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 rounded-xl bg-gray-50 border border-gray-200 text-center space-y-2">
+            <div class="text-3xl">📦</div>
+            <div class="font-bold text-gray-800">No Orders Placed Yet</div>
+            <p class="text-gray-500">Explore Sanganeri kurtas, Bandhani sarees, and handcrafted bedsheets to place your first order.</p>
+            <a href="index.html" class="inline-block mt-2 px-4 py-2 rounded-lg bg-[#ff3f6c] text-white font-bold">Shop Now →</a>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = accountOrders.map(ord => `
+        <div class="border border-gray-200 rounded-xl p-4 space-y-3 bg-gray-50/40">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-100">
+            <div>
+              <span class="font-extrabold text-gray-900 font-mono">#${ord.orderId}</span>
+              <span class="text-gray-400 mx-1.5">•</span>
+              <span class="text-gray-500">${ord.date || ''}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">${ord.status || 'Confirmed'}</span>
+          </div>
+          <div class="space-y-2">
+            ${(ord.items || []).map(it => `
+              <div class="flex items-center justify-between gap-2 bg-white p-2 rounded-lg border border-gray-100">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${it.image || ''}" alt="${it.title || ''}" class="w-10 h-12 rounded object-cover bg-gray-100 shrink-0" />
+                  <div class="min-w-0">
+                    <div class="font-bold text-gray-900 truncate">${it.title || it.product_id}</div>
+                    <div class="text-[11px] text-gray-500">Size: ${it.size || 'Free Size'} • Qty: ${it.qty || it.quantity || 1}</div>
+                  </div>
+                </div>
+                <div class="font-extrabold text-gray-900 shrink-0">₹${Number(it.price || 0).toLocaleString('en-IN')}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-gray-600">
+            <div>Delivery: <strong>${ord.address || ''}</strong></div>
+            <div>Paid: <strong class="text-gray-900">₹${Number(ord.totalPaid || 0).toLocaleString('en-IN')}</strong> (${ord.payMode || 'COD'})</div>
+          </div>
+          ${ord.awb_code || ord.shipment_id || ord.tracking_url ? `
+            <div class="p-2.5 rounded-lg bg-indigo-50/70 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="text-indigo-950">
+                <span>🚚 Courier: <strong>${ord.courier_name || 'Shiprocket'}</strong></span>
+                ${ord.awb_code ? `<span class="ml-2 font-mono text-indigo-700">AWB: <strong>${ord.awb_code}</strong></span>` : (ord.shipment_id ? `<span class="ml-2 text-indigo-700">Shipment #${ord.shipment_id}</span>` : '')}
+                ${ord.shipping_status ? `<div class="text-[10px] text-indigo-700 mt-0.5">Live Status: <strong>${ord.shipping_status}</strong></div>` : ''}
+              </div>
+              <div class="flex items-center gap-2">
+                ${(ord.awb_code || ord.shipment_id) ? `<button type="button" onclick="refreshAccountOrderTracking('${ord.orderId}', this)" class="px-2.5 py-1 rounded bg-white border border-indigo-200 text-indigo-700 font-bold hover:bg-indigo-100 cursor-pointer">Refresh Status</button>` : ''}
+                ${ord.tracking_url ? `<a href="${ord.tracking_url}" target="_blank" class="px-2.5 py-1 rounded bg-[#ff3f6c] text-white font-bold hover:brightness-105">Track Live ↗</a>` : ''}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function refreshAccountOrderTracking(orderId, btnEl) {
+      if (!window.NakhraAPI || typeof NakhraAPI.trackOrderShipment !== 'function') return;
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = 'Checking...';
+      }
+      try {
+        const res = await NakhraAPI.trackOrderShipment(orderId);
+        if (res && res.success) {
+          showAccountToast(`Shipment status updated: ${res.shipping_status || 'In Transit'}`, 'SHIPROCKET');
+          await loadAccountOrders();
+        }
+      } catch (err) {
+        showAccountToast(err.message || 'Unable to fetch latest tracking.', 'TRACKING');
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = 'Refresh Status';
+        }
+      }
+    }
+
+    async function loadAccountWishlist() {
+      const grid = document.getElementById('acct-wishlist-grid');
+      try {
+        if (window.CatalogDataModule && typeof CatalogDataModule.loadProductsFromAdminApi === 'function') {
+          await CatalogDataModule.loadProductsFromAdminApi();
+        }
+        const wl = await NakhraAPI.getWishlist();
+        accountWishlistIds = Array.isArray(wl && wl.items) ? wl.items.map(String) : [];
+      } catch (e) {
+        accountWishlistIds = [];
+      }
+      document.getElementById('stat-wishlist-count').textContent = String(accountWishlistIds.length);
+      if (!grid) return;
+
+      const items = accountWishlistIds.map(id => PRODUCTS.find(p => String(p.id) === id)).filter(Boolean);
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="sm:col-span-2 p-8 rounded-xl bg-gray-50 border border-gray-200 text-center text-gray-500">Your wishlist is empty. Tap the heart icon on any Jaipur craft to save it here.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const isOOS = Number(p.stock ?? 10) <= 0;
+        return `
+          <div class="border border-gray-200 rounded-xl p-3 flex gap-3 items-center bg-gray-50/40">
+            <div class="relative w-16 h-20 rounded-lg overflow-hidden bg-stone-100 shrink-0">
+              <img src="${p.image}" alt="${p.shortTitle}" class="w-full h-full object-cover ${isOOS ? 'opacity-35 grayscale' : ''}" />
+              ${isOOS ? '<div class="absolute inset-0 bg-white/40 flex items-center justify-center text-[8px] font-extrabold text-gray-900 text-center px-1">OUT OF STOCK</div>' : ''}
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="font-extrabold text-gray-900 truncate">${p.brand}</div>
+              <div class="text-gray-600 truncate">${p.shortTitle || p.title}</div>
+              <div class="font-extrabold text-[#ff3f6c]">₹${Number(p.price || 0).toLocaleString('en-IN')} <span class="text-gray-400 line-through font-normal">₹${Number(p.mrp || 0).toLocaleString('en-IN')}</span></div>
+              <div class="flex items-center gap-3 pt-1">
+                <a href="index.html" class="font-bold text-gray-800 hover:text-[#ff3f6c] underline">View in Store</a>
+                <button type="button" onclick="removeAccountWishlistItem('${p.id}')" class="font-bold text-rose-600 hover:underline cursor-pointer">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function removeAccountWishlistItem(productId) {
+      try {
+        await NakhraAPI.removeFromWishlist(productId);
+        await loadAccountWishlist();
+        showAccountToast('Removed item from Wishlist.', 'WISHLIST');
+      } catch (err) {
+        showAccountToast(err.message || 'Could not remove wishlist item.', 'ERROR');
+      }
+    }
+
+    async function handlePasswordChange(e) {
+      e.preventDefault();
+      const current_password = document.getElementById('sec-current-pass').value;
+      const new_password = document.getElementById('sec-new-pass').value;
+      const confirm_password = document.getElementById('sec-confirm-pass').value;
+      const btn = document.getElementById('sec-save-btn');
+
+      if (new_password !== confirm_password) {
+        showAccountToast('New passwords do not match.', 'ERROR');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Updating...';
+      try {
+        const res = await NakhraAPI.changeUserPassword({ current_password, new_password });
+        if (res && res.success) {
+          document.getElementById('sec-current-pass').value = '';
+          document.getElementById('sec-new-pass').value = '';
+          document.getElementById('sec-confirm-pass').value = '';
+          showAccountToast('Password updated securely!', 'SECURITY');
+        }
+      } catch (err) {
+        showAccountToast(err.message || 'Failed to update password.', 'ERROR');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Update Password';
+      }
+    }
+
+    async function handleAccountLogout() {
+      if (window.NakhraAPI) {
+        await NakhraAPI.userLogout();
+      }
+      window.location.href = 'index.html';
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const gate = document.getElementById('acct-login-gate');
+      const dash = document.getElementById('acct-dashboard');
+
+      if (!window.NakhraAPI || !NakhraAPI.getUserToken()) {
+        if (gate) gate.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const authRes = await NakhraAPI.verifyUserSession();
+        if (!authRes || !authRes.user) {
+          throw new Error('Unauthorized');
+        }
+        NakhraAPI.setUserSession(NakhraAPI.getUserToken(), authRes.user);
+        populateProfileUI(authRes.user);
+        if (dash) dash.classList.remove('hidden');
+
+        renderAccountNav();
+        const urlSection = new URLSearchParams(window.location.search).get('section');
+        if (urlSection) switchAccountSection(urlSection);
+
+        await Promise.all([loadAccountOrders(), loadAccountWishlist()]);
+      } catch (e) {
+        NakhraAPI.clearUserSession();
+        if (gate) gate.classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

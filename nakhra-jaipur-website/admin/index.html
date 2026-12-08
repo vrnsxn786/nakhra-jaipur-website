@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAKHRA JAIPUR — Admin Control Center</title>
+  <script src="js/api-client.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800">
+
+  <!-- TOP HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff3f6c] to-[#ff7a00] flex items-center justify-center text-white font-serif-royal font-bold text-xl shadow-xs">
+            NJ
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif-royal font-bold text-lg text-slate-900">NAKHRA JAIPUR</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-900 text-white uppercase tracking-wider">Admin Panel</span>
+            </div>
+            <p class="text-[11px] text-slate-500 -mt-0.5">Control Center for Products, Promotions, Orders &amp; Storefront</p>
+          </div>
+        </div>
+
+        <!-- Sync Indicator & Storefront Link -->
+        <div class="flex items-center gap-3">
+          <div id="live-sync-indicator"></div>
+          <a
+            href="https://nakhrajaipur.in/"
+            target="_blank"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-[#ff3f6c] text-[#ff3f6c] hover:text-white border border-rose-200 text-xs font-bold transition-all shadow-2xs"
+          >
+            <span>🛍️ View Live Store</span>
+            <span class="text-xs">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN ADMIN CONTAINER -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-full lg:w-64 shrink-0">
+      <div class="admin-card p-3 sticky top-24 space-y-4">
+        <!-- Nav Menu -->
+        <nav id="admin-sidebar-nav" class="space-y-1"></nav>
+
+        <!-- Storefront Quick Info Card -->
+        <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-100 text-xs text-rose-950 space-y-1.5">
+          <div class="font-extrabold flex items-center gap-1.5 text-[#ff3f6c]">
+            <span>✨ Live Synchronization</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-snug">
+            Any changes saved here immediately update the customer store without needing a manual restart.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT VIEW -->
+    <main class="flex-1 min-w-0">
+
+      <!-- ============================================================== -->
+      <!-- TAB 1: OVERVIEW & ANALYTICS                                    -->
+      <!-- ============================================================== -->
+      <section id="tab-content-overview" class="space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 font-serif-royal">Store Dashboard Overview</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Real-time status of products, promotions, customer orders, and revenue.</p>
+        </div>
+
+        <!-- Metrics Cards Grid -->
+        <div id="overview-metrics-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Quick Actions -->
+        <div id="overview-quick-actions"></div>
+
+        <!-- Recent Orders Card -->
+        <div class="admin-card overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">📦 Recent Customer Orders</h3>
+            <button onclick="switchTab('orders')" class="text-xs text-[#ff3f6c] font-bold hover:underline">View All Orders →</button>
+          </div>
+          <div id="overview-recent-orders"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 2: PRODUCTS CATALOG MANAGER                                -->
+      <!-- ============================================================== -->
+      <section id="tab-content-products" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 font-serif-royal">Product Catalog Manager</h2>
+            <p id="products-catalog-count" class="text-xs text-slate-500 mt-0.5">Manage apparel, sizes, prices, specifications &amp; reviews</p>
+          </div>
+          <button
+            type="button"
+            onclick="openProductModalForAdd()"
+            class="px-4 py-2 rounded-xl bg-[#ff3f6c] hover:bg-[#e0355c] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm"
+          >
+            <span class="text-sm">+</span> Add New Product
+          </button>
+        </div>
+
+        <!-- Filters & Search Toolbar -->
+        <div class="admin-card p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="w-full sm:w-72 relative">
+            <input
+              type="text"
+              placeholder="Search by ID, title, brand, craft..."
+              oninput="handleProductSearch(this.value)"
+              class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 focus:bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#ff3f6c]"
+            />
+            <span class="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
+          </div>
+
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <span class="text-xs text-slate-500 font-medium shrink-0">Category:</span>
+            <select
+              onchange="handleProductCategoryFilter(this.value)"
+              class="text-xs bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 font-medium focus:outline-none focus:border-[#ff3f6c]"
+            >
+              <option value="ALL">All Categories</option>
+              <option value="Sanganeri Bedsheets">🛏️ Sanganeri Bedsheets</option>
+              <option value="Women Kurtas & Suits">Women Kurtas &amp; Suits</option>
+              <option value="Sarees & Lehengas">Sarees &amp; Lehengas</option>
+              <option value="Men Ethnic">Men Ethnic</option>
+              <option value="Jackets & Co-ords">Jackets &amp; Co-ords</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Table -->
+        <div class="admin-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full admin-table text-left">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product &amp; Craft</th>
+                  <th>Category</th>
+                  <th>Pricing &amp; UPI</th>
+                  <th>Rating &amp; Sizes</th>
+                  <th>Badge</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 3: PROMOTIONS & BANNERS MANAGER                           -->
+      <!-- ============================================================== -->
+      <section id="tab-content-promotions" class="hidden space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 font-serif-royal">Promotions &amp; Banners Manager</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Control the top promotional ticker, hero banners, trust badges, and UPI offers.</p>
+        </div>
+
+        <form onsubmit="handleSavePromotions(event)" class="space-y-6">
+          
+          <!-- TOP PROMO TICKER SETTINGS -->
+          <div class="admin-card p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">📢 Active Campaign &amp; Top Announcement Ticker</h3>
+                <p class="text-xs text-slate-500">Configure promotion name, campaign banner, and top ticker bar</p>
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="promo-ticker-enabled" class="rounded text-[#ff3f6c] focus:ring-[#ff3f6c] w-4 h-4" />
+                <span class="text-xs font-bold text-slate-700">Enable Ticker</span>
+              </label>
+            </div>
+
+            <!-- Promotion / Campaign Name Field -->
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Active Promotion / Campaign Name</label>
+              <input type="text" id="promo-campaign-name" placeholder="e.g. Pink City Heritage Mela" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c] font-bold text-[#ff3f6c]" />
+              <span class="text-[10px] text-slate-400">The primary promotional campaign name displayed across storefront headers, tickers, and marketing modules.</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Badge Tag</label>
+                <input type="text" id="promo-ticker-badge" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Ticker Announcement Text</label>
+                <input type="text" id="promo-ticker-text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Quick Coupon Button 1</label>
+                <input type="text" id="promo-ticker-c1" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Quick Coupon Button 2</label>
+                <input type="text" id="promo-ticker-c2" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+            </div>
+          </div>
+
+          <!-- HERO BANNER SETTINGS -->
+          <div class="admin-card p-5 space-y-4">
+            <div class="pb-3 border-b border-slate-100">
+              <h3 class="text-sm font-bold text-slate-900">🏛️ Hero Banner &amp; Store Headline</h3>
+              <p class="text-xs text-slate-500">The main banner at the top of the collection catalog</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tagline Pill Badge</label>
+              <input type="text" id="promo-hero-badge" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hero Main Heading</label>
+              <input type="text" id="promo-hero-title" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hero Subtitle / Description</label>
+              <textarea id="promo-hero-subtitle" rows="2" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]"></textarea>
+            </div>
+
+            <!-- Trust Badges 3-col -->
+            <div class="pt-3 border-t border-slate-100">
+              <label class="block text-xs font-bold text-slate-700 mb-2">3 Trust Badges (Returns / COD / Direct Price)</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+                  <span class="text-[10px] font-bold text-slate-500 uppercase">Badge 1</span>
+                  <input type="text" id="promo-trust1-val" placeholder="7 Days" class="w-full px-2 py-1 text-xs border rounded bg-white" />
+                  <input type="text" id="promo-trust1-lbl" placeholder="Easy Returns" class="w-full px-2 py-1 text-xs border rounded bg-white text-slate-500" />
+                </div>
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+                  <span class="text-[10px] font-bold text-slate-500 uppercase">Badge 2</span>
+                  <input type="text" id="promo-trust2-val" placeholder="COD Available" class="w-full px-2 py-1 text-xs border rounded bg-white" />
+                  <input type="text" id="promo-trust2-lbl" placeholder="Pay on Delivery" class="w-full px-2 py-1 text-xs border rounded bg-white text-slate-500" />
+                </div>
+                <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5">
+                  <span class="text-[10px] font-bold text-slate-500 uppercase">Badge 3</span>
+                  <input type="text" id="promo-trust3-val" placeholder="Lowest ₹" class="w-full px-2 py-1 text-xs border rounded bg-white" />
+                  <input type="text" id="promo-trust3-lbl" placeholder="Factory Direct" class="w-full px-2 py-1 text-xs border rounded bg-white text-slate-500" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPECIAL UPI DISCOUNT SETTINGS -->
+          <div class="admin-card p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">⚡ Instant UPI Discount Offer</h3>
+                <p class="text-xs text-slate-500">Provide an extra instant price slash for prepaid UPI payments</p>
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="promo-upi-active" class="rounded text-[#ff3f6c] focus:ring-[#ff3f6c] w-4 h-4" />
+                <span class="text-xs font-bold text-slate-700">UPI Offer Active</span>
+              </label>
+            </div>
+
+            <div class="w-full sm:w-64">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Instant Extra Discount (₹)</label>
+              <input type="number" id="promo-upi-amount" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+          </div>
+
+          <!-- Save Button -->
+          <div class="flex justify-end">
+            <button
+              type="submit"
+              class="px-6 py-2.5 rounded-xl bg-[#ff3f6c] hover:bg-[#e0355c] text-white text-xs font-bold transition-all shadow-md flex items-center gap-2"
+            >
+              <span>💾</span> Save &amp; Publish Promotions
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 4: COUPONS & DISCOUNTS MANAGER                            -->
+      <!-- ============================================================== -->
+      <section id="tab-content-coupons" class="hidden space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 font-serif-royal">Coupons &amp; Promo Codes</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Create discount codes for cart checkout and promotional banners.</p>
+        </div>
+
+        <!-- Add Coupon Form -->
+        <div class="admin-card p-5 space-y-4">
+          <h3 class="text-sm font-bold text-slate-900">🎟️ Create New Coupon</h3>
+          <form onsubmit="handleAddCouponSubmit(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Coupon Code</label>
+              <input type="text" id="coupon-form-code" required placeholder="e.g. PINKCITY300" class="w-full px-3 py-2 text-xs uppercase border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Discount Type</label>
+              <select id="coupon-form-type" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]">
+                <option value="percent">Percentage (%)</option>
+                <option value="flat">Flat Amount (₹)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Discount Value</label>
+              <input type="number" id="coupon-form-val" required placeholder="20" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Min. Order Value (₹)</label>
+              <input type="number" id="coupon-form-min" required placeholder="1200" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Customer Description</label>
+              <input type="text" id="coupon-form-desc" placeholder="e.g. 20% OFF on all Jaipur handblock orders" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2 px-4 rounded-xl bg-slate-900 hover:bg-[#ff3f6c] text-white text-xs font-bold transition-all shadow-sm">
+                + Add Coupon
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Coupons List Grid -->
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Live Active Coupons</h3>
+          <div id="coupons-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 5: ORDERS MANAGEMENT                                      -->
+      <!-- ============================================================== -->
+      <section id="tab-content-orders" class="hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 font-serif-royal">Customer Orders Management</h2>
+            <p id="orders-total-count" class="text-xs text-slate-500 mt-0.5">Track and update delivery milestones for orders placed on the storefront</p>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="admin-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full admin-table text-left">
+              <thead>
+                <tr>
+                  <th>Order Info</th>
+                  <th>Customer &amp; Shipping</th>
+                  <th>Items Purchased</th>
+                  <th>Total Amount</th>
+                  <th>Fulfillment Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- TAB 6: SETTINGS, BACKUP & STOREFRONT SYNC                      -->
+      <!-- ============================================================== -->
+      <section id="tab-content-settings" class="hidden space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 font-serif-royal">Store Settings &amp; Data Backup</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Configure store identity, backup products, or reset to factory defaults.</p>
+        </div>
+
+        <!-- Store Identity Form -->
+        <div class="admin-card p-5 space-y-4">
+          <h3 class="text-sm font-bold text-slate-900 pb-3 border-b border-slate-100">🏪 Store Identity &amp; Support</h3>
+          <form onsubmit="handleSaveSettings(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Store Name</label>
+                <input type="text" id="set-store-name" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Tagline</label>
+                <input type="text" id="set-store-tagline" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Support Phone</label>
+                <input type="text" id="set-support-phone" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Support Email</label>
+                <input type="email" id="set-support-email" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Dispatch Hub Address</label>
+              <input type="text" id="set-store-address" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-[#ff3f6c] text-white text-xs font-bold transition-all shadow-sm">
+                Save Store Settings
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Backup & Restore Operations -->
+        <div class="admin-card p-5 space-y-4">
+          <h3 class="text-sm font-bold text-slate-900 pb-3 border-b border-slate-100">💾 Backup, Export &amp; Reset</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-left">
+              <div class="text-xl">📤</div>
+              <div class="text-xs font-bold text-slate-900">Export Store Backup</div>
+              <p class="text-[11px] text-slate-500">Download all products, promotions, coupons, and orders as a JSON file.</p>
+              <button onclick="exportStoreBackup()" class="w-full py-1.5 px-3 rounded-lg bg-white border border-slate-300 hover:border-[#ff3f6c] text-xs font-bold text-slate-700 hover:text-[#ff3f6c] transition-colors">
+                Export JSON File
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-left">
+              <div class="text-xl">📥</div>
+              <div class="text-xs font-bold text-slate-900">Restore from Backup</div>
+              <p class="text-[11px] text-slate-500">Restore your store catalog and settings from an exported JSON file.</p>
+              <label class="block w-full text-center py-1.5 px-3 rounded-lg bg-white border border-slate-300 hover:border-[#ff3f6c] text-xs font-bold text-slate-700 hover:text-[#ff3f6c] transition-colors cursor-pointer">
+                <span>Upload JSON</span>
+                <input type="file" accept=".json" onchange="importStoreBackup(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="p-4 rounded-xl bg-rose-50/50 border border-rose-200 space-y-2 text-left">
+              <div class="text-xl">⚠️</div>
+              <div class="text-xs font-bold text-rose-900">Reset to Demo Data</div>
+              <p class="text-[11px] text-rose-700">Restore original 8 Jaipur artisan products and default coupons.</p>
+              <button onclick="confirmResetStoreDefaults()" class="w-full py-1.5 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors">
+                Factory Reset
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PRODUCT ADD / EDIT MODAL -->
+  <div id="product-edit-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden modal-fade">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="product-modal-title" class="text-base font-bold text-slate-900">Product Editor</h3>
+          <p class="text-xs text-slate-500">Configure pricing, craft specifications, sizes, colors, and images</p>
+        </div>
+        <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center font-bold text-sm">✕</button>
+      </div>
+
+      <!-- Modal Body (Scrollable Form) -->
+      <form onsubmit="handleSaveProductSubmit(event)" class="p-6 overflow-y-auto space-y-5 flex-1">
+        
+        <!-- SECTION 1: BASIC INFO -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold text-[#ff3f6c] uppercase tracking-wider">1. Basic Apparel Details</h4>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Product ID</label>
+              <input type="text" id="prod-form-id" required class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Artisan Brand / Studio</label>
+              <input type="text" id="prod-form-brand" required placeholder="e.g. Sanganer Heritage Studio" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Full Detailed Title</label>
+            <input type="text" id="prod-form-title" required placeholder="e.g. Jaipuri Sanganeri Hand-Block Print Mulmul Anarkali Kurta Set" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Short Title (Card View)</label>
+              <input type="text" id="prod-form-short-title" placeholder="e.g. Sanganeri Block Print Cotton Anarkali Set" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Craft Badge Tag</label>
+              <input type="text" id="prod-form-badge" placeholder="e.g. GI Tagged Sanganeri" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+              <select id="prod-form-category" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white">
+                <option value="Sanganeri Bedsheets">🛏️ Sanganeri Bedsheets</option>
+                <option value="Women Kurtas & Suits">Women Kurtas &amp; Suits</option>
+                <option value="Sarees & Lehengas">Sarees &amp; Lehengas</option>
+                <option value="Men Ethnic">Men Ethnic</option>
+                <option value="Jackets & Co-ords">Jackets &amp; Co-ords</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Department</label>
+              <select id="prod-form-gender" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white">
+                <option value="Home">Home &amp; Living</option>
+                <option value="Women">Women</option>
+                <option value="Men">Men</option>
+                <option value="Unisex">Unisex</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Artisan Craft</label>
+              <select id="prod-form-craft" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white">
+                <option value="Sanganeri Block Print">Sanganeri Block Print</option>
+                <option value="Bandhani & Gota Patti">Bandhani &amp; Gota Patti</option>
+                <option value="Bagru Indigo Dabu">Bagru Indigo Dabu</option>
+                <option value="Leheriya Festive">Leheriya Festive</option>
+                <option value="Zardozi & Mirror Work">Zardozi &amp; Mirror Work</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: PRICING -->
+        <div class="space-y-3 pt-3 border-t border-slate-200">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold text-[#ff3f6c] uppercase tracking-wider">2. Pricing &amp; Discounts</h4>
+            <span id="prod-form-discount-label" class="text-xs font-bold text-emerald-600"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Selling Price (₹)</label>
+              <input type="number" id="prod-form-price" required oninput="autoComputeDiscount()" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Original MRP (₹)</label>
+              <input type="number" id="prod-form-mrp" required oninput="autoComputeDiscount()" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Instant UPI Offer Price (₹)</label>
+              <input type="number" id="prod-form-upi" required class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white font-bold text-[#ff3f6c]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: IMAGE & GALLERY -->
+        <div class="space-y-3 pt-3 border-t border-slate-200">
+          <h4 class="text-xs font-bold text-[#ff3f6c] uppercase tracking-wider">3. Product Media &amp; Image</h4>
+          
+          <div class="flex items-start gap-4">
+            <div class="w-20 h-28 rounded-xl overflow-hidden bg-slate-100 border border-slate-300 shrink-0">
+              <img id="prod-form-image-preview" src="" alt="Preview" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100x140?text=Preview'" />
+            </div>
+            <div class="flex-1 space-y-2">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Image URL or Local Asset Path</label>
+                <input type="text" id="prod-form-image" oninput="updateImagePreview()" required placeholder="assets/images/jp-101-sanganeri-anarkali.jpg or https://..." class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-slate-500 block mb-1">Or Quick Pick Local Jaipur Asset:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-109-sanganeri-bedsheet.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-pink-50 hover:bg-pink-100 text-[#ff3f6c] border border-pink-200 font-bold">🛏️ King Bedsheet</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-110-sanganeri-bedsheet.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-pink-50 hover:bg-pink-100 text-[#ff3f6c] border border-pink-200 font-bold">🛏️ Floral Bedsheet</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-101-sanganeri-anarkali.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Sanganeri</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-102-bandhani-saree.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Bandhani</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-103-bagru-indigo-kurta.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Bagru Kurta</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-104-leheriya-suit.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Leheriya</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-105-quilted-jacket.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Jacket</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-106-bridal-lehenga.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Lehenga</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-107-mulmul-coord.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Co-ord</button>
+                  <button type="button" onclick="selectPresetImage('assets/images/jp-108-angrakha-kurta.jpg')" class="px-2 py-0.5 rounded text-[10px] bg-slate-100 hover:bg-slate-200 border">Angrakha</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 4: VARIANTS (SIZES & COLORS) -->
+        <div class="space-y-3 pt-3 border-t border-slate-200">
+          <h4 class="text-xs font-bold text-[#ff3f6c] uppercase tracking-wider">4. Sizes &amp; Colors</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Available Sizes (Comma-separated)</label>
+              <input type="text" id="prod-form-sizes" placeholder="King (108x108 in), Queen (90x100 in), Single (60x90 in) or S, M, L, XL" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+              <span class="text-[10px] text-slate-400">e.g. King (108x108 in), Queen (90x100 in) or S, M, L, XL</span>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Colors (Format: Name:#hex, Name:#hex)</label>
+              <input type="text" id="prod-form-colors" placeholder="Blush Pink:#f4a7b9, Marigold:#f5e6c8" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+              <span class="text-[10px] text-slate-400">e.g. Rani Pink:#d81b60, Royal Indigo:#1e3a5f</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 5: DETAILED CRAFT SPECIFICATIONS -->
+        <div class="space-y-3 pt-3 border-t border-slate-200">
+          <h4 class="text-xs font-bold text-[#ff3f6c] uppercase tracking-wider">5. Product Detail Page Specifications</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Fabric Composition</label>
+              <input type="text" id="prod-form-fabric" placeholder="100% Pure Jaipuri Mulmul Cotton" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Shape &amp; Cut / Set Contents</label>
+              <input type="text" id="prod-form-cut" placeholder="Flared Kalidar Anarkali with Palazzo & 2.25m Dupatta" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Print / Craft Technique</label>
+              <input type="text" id="prod-form-print" placeholder="Traditional Teakwood Hand-Block Print" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Wash Care Instructions</label>
+              <input type="text" id="prod-form-wash" placeholder="Gentle Hand Wash Separately in Cold Water" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Origin Cluster &amp; Artisan Hub</label>
+              <input type="text" id="prod-form-cluster" placeholder="Sanganer / Bagru / Johari Bazaar, Jaipur" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 6: ARTISAN SELLER INFO -->
+        <div class="space-y-3 pt-3 border-t border-slate-200">
+          <h4 class="text-xs font-bold text-[#ff3f6c] uppercase tracking-wider">6. Seller &amp; Artisan Cooperative</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Artisan Cooperative Name</label>
+              <input type="text" id="prod-form-seller-name" placeholder="Sanganer Handblock Weavers Co-op, Jaipur" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Seller Rating (1.0 to 5.0)</label>
+              <input type="number" step="0.1" id="prod-form-seller-rating" placeholder="4.7" class="w-full px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-slate-50 focus:bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2 rounded-xl bg-[#ff3f6c] hover:bg-[#e0355c] text-white text-xs font-bold transition-all shadow-md">
+            Save Product to Store
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="admin-toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/admin-data-bridge.js"></script>
+  <script src="js/admin-app.js?v=20261124-1"></script>
+</body>
+</html>

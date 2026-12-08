@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — NAKHRA JAIPUR</title>
+  <script src="js/api-client.js?v=20261208-25"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-[#f5f5f6] text-gray-800">
+
+  <!-- TOP CHECKOUT HEADER -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff3f6c] to-[#ff7a00] flex items-center justify-center text-white font-serif-royal font-bold text-xl shadow-sm">
+          NJ
+        </div>
+        <div>
+          <span class="font-serif-royal font-bold text-lg sm:text-xl tracking-tight text-gray-900 group-hover:text-[#ff3f6c] transition-colors">NAKHRA JAIPUR</span>
+          <p class="text-[11px] text-gray-500 -mt-0.5 hidden sm:block">Secure Checkout • Direct from Jaipur Artisans</p>
+        </div>
+      </a>
+      <div class="flex items-center gap-3 text-xs font-bold">
+        <span id="chk-page-user-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 text-[#ff3f6c] border border-pink-200"></span>
+        <a href="index.html" class="px-3.5 py-2 rounded-lg border border-gray-300 bg-white text-gray-700 hover:border-[#ff3f6c] hover:text-[#ff3f6c] transition-colors">
+          ← Back to Store
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN FULL-PAGE CHECKOUT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- 1. LOGIN REQUIRED FULL-PAGE VIEW -->
+    <section id="chk-page-login-gate" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-8 text-center border border-pink-100 shadow-lg my-6">
+      <div class="text-4xl mb-3">🔒</div>
+      <h1 class="font-serif-royal text-2xl font-bold text-gray-900">Please login to continue</h1>
+      <p class="text-xs text-gray-500 mt-2">Sign in to your Nakhra Jaipur account to complete your shipping &amp; billing details and place your order.</p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <a href="index.html" class="px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50">
+          ← Back to Store
+        </a>
+        <a href="login.html?redirect=checkout.html" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff3f6c] to-[#ff7a00] text-white text-xs font-extrabold uppercase tracking-wider shadow-md hover:brightness-105">
+          Sign In to Continue →
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. EMPTY BAG FULL-PAGE VIEW -->
+    <section id="chk-page-empty-bag" class="hidden max-w-lg mx-auto bg-white rounded-3xl p-8 text-center border border-gray-200 shadow-sm my-6">
+      <div class="text-4xl mb-3">🛍️</div>
+      <h1 class="font-serif-royal text-2xl font-bold text-gray-900">Your Shopping Bag is Empty</h1>
+      <p class="text-xs text-gray-500 mt-2">Add authentic Sanganeri kurtas, Bandhani sarees, or bedsheets to your bag before checking out.</p>
+      <a href="index.html" class="inline-flex items-center justify-center mt-5 px-6 py-3 rounded-xl bg-[#ff3f6c] text-white text-xs font-extrabold uppercase tracking-wider shadow-md hover:bg-[#e6355f]">
+        Browse Jaipur Collection →
+      </a>
+    </section>
+
+    <!-- 3. FULL-PAGE CHECKOUT FORM (SHIPPING + BILLING ON SAME PAGE) -->
+    <form id="full-checkout-form" onsubmit="handleFullPageOrderSubmit(event)" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: SHIPPING ADDRESS, BILLING ADDRESS & PAYMENT -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- CARD A: SHIPPING ADDRESS -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+            <div>
+              <h2 class="text-base font-extrabold text-gray-900">📦 Shipping Address</h2>
+              <p class="text-xs text-gray-500">Where should we deliver your Jaipur ethnic order?</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-pink-50 text-[#ff3f6c] text-[10px] font-extrabold uppercase">Delivery</span>
+          </div>
+
+          <div id="chk-saved-addresses-bar" class="hidden p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-2"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label for="chk-name" class="block font-bold text-gray-700 mb-1">Full Name *</label>
+              <input type="text" id="chk-name" required placeholder="Recipient full name" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div>
+              <label for="chk-phone" class="block font-bold text-gray-700 mb-1">Mobile Number *</label>
+              <input type="tel" id="chk-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label for="chk-pincode" class="block font-bold text-gray-700 mb-1">Shipping Pincode *</label>
+              <input type="text" id="chk-pincode" required pattern="[0-9]{6}" oninput="checkCheckoutShiprocketPincode()" placeholder="6-digit pincode (e.g. 302001)" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div>
+              <label for="chk-city" class="block font-bold text-gray-700 mb-1">Shipping City &amp; State *</label>
+              <input type="text" id="chk-city" required placeholder="e.g. Jaipur, Rajasthan" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+          </div>
+
+          <div id="chk-shiprocket-box" class="hidden px-3.5 py-2.5 rounded-xl border text-xs font-semibold"></div>
+
+          <div class="text-xs">
+            <label for="chk-address" class="block font-bold text-gray-700 mb-1">Complete Shipping Address (House No, Building, Street, Area) *</label>
+            <input type="text" id="chk-address" required placeholder="House No, Building, Street, Landmark" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+          </div>
+        </div>
+
+        <!-- CARD B: BILLING ADDRESS (SAME PAGE) -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
+            <div>
+              <h2 class="text-base font-extrabold text-gray-900">🧾 Billing Address</h2>
+              <p class="text-xs text-gray-500">Address printed on your tax invoice &amp; payment receipt</p>
+            </div>
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-pink-50 border border-pink-200 text-xs font-bold text-[#ff3f6c] cursor-pointer select-none">
+              <input type="checkbox" id="chk-billing-same" onchange="toggleBillingSameAsShipping(this.checked)" class="w-4 h-4 accent-[#ff3f6c]" />
+              <span>Same as Shipping Address</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label for="chk-billing-name" class="block font-bold text-gray-700 mb-1">Billing Name *</label>
+              <input type="text" id="chk-billing-name" required placeholder="Full name on invoice" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div>
+              <label for="chk-billing-phone" class="block font-bold text-gray-700 mb-1">Billing Mobile *</label>
+              <input type="tel" id="chk-billing-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label for="chk-billing-pincode" class="block font-bold text-gray-700 mb-1">Billing Pincode *</label>
+              <input type="text" id="chk-billing-pincode" required pattern="[0-9]{6}" placeholder="6-digit pincode" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+            <div>
+              <label for="chk-billing-city" class="block font-bold text-gray-700 mb-1">Billing City &amp; State *</label>
+              <input type="text" id="chk-billing-city" required placeholder="e.g. Jaipur, Rajasthan" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+            </div>
+          </div>
+
+          <div class="text-xs">
+            <label for="chk-billing-address" class="block font-bold text-gray-700 mb-1">Complete Billing Address *</label>
+            <input type="text" id="chk-billing-address" required placeholder="House No, Building, Street, Area" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl bg-gray-50 focus:bg-white focus:outline-none focus:border-[#ff3f6c]" />
+          </div>
+        </div>
+
+        <!-- CARD C: PAYMENT MODE -->
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-2xs space-y-3 text-xs">
+          <div class="pb-2 border-b border-gray-100">
+            <h2 class="text-base font-extrabold text-gray-900">💳 Select Payment Mode</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="border rounded-xl p-3 flex flex-col gap-1 cursor-pointer bg-pink-50/50 border-[#ff3f6c]">
+              <input type="radio" name="pay-mode" value="UPI (PhonePe / GPay)" checked class="text-[#ff3f6c]" />
+              <span class="font-bold text-gray-900">⚡ Instant UPI</span>
+              <span class="text-[11px] text-emerald-700 font-semibold">Extra ₹50 OFF Active</span>
+            </label>
+            <label class="border border-gray-200 rounded-xl p-3 flex flex-col gap-1 cursor-pointer hover:border-gray-300">
+              <input type="radio" name="pay-mode" value="Cash on Delivery (COD)" class="text-[#ff3f6c]" />
+              <span class="font-bold text-gray-900">💵 Cash on Delivery</span>
+              <span class="text-[11px] text-gray-500">Pay at Doorstep</span>
+            </label>
+            <label class="border border-gray-200 rounded-xl p-3 flex flex-col gap-1 cursor-pointer hover:border-gray-300">
+              <input type="radio" name="pay-mode" value="Credit / Debit Card" class="text-[#ff3f6c]" />
+              <span class="font-bold text-gray-900">💳 Card / EMI</span>
+              <span class="text-[11px] text-gray-500">Zero Cost EMI</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: ORDER ITEMS & PRICE SUMMARY -->
+      <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-22">
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-2xs space-y-4">
+          <div class="pb-3 border-b border-gray-100 flex items-center justify-between">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-gray-900">Order Summary</h2>
+            <span id="chk-summary-count" class="text-xs font-bold text-[#ff3f6c]"></span>
+          </div>
+
+          <div id="chk-summary-items" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+
+          <div id="chk-summary-breakdown" class="pt-3 border-t border-gray-100 space-y-2 text-xs"></div>
+
+          <button
+            type="submit"
+            id="chk-submit-btn"
+            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#ff3f6c] to-[#ff7a00] hover:brightness-105 text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer"
+          >
+            Confirm &amp; Place Order →
+          </button>
+        </div>
+      </aside>
+    </form>
+
+    <!-- 4. FULL-PAGE ORDER & SHIPROCKET CONFIRMATION VIEW -->
+    <section id="chk-page-confirmation" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border border-pink-100 shadow-lg p-6 sm:p-8 space-y-5 my-4">
+      <div class="flex items-center gap-3 pb-4 border-b border-gray-100">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">✅</div>
+        <div>
+          <h1 class="font-serif-royal text-2xl font-bold text-gray-900">Order Confirmed!</h1>
+          <p id="chk-conf-subtitle" class="text-xs text-gray-500">Thank you for shopping with Nakhra Jaipur.</p>
+        </div>
+      </div>
+
+      <div id="chk-conf-body" class="space-y-4 text-xs"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-gray-100">
+        <a href="index.html" class="px-5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 text-xs font-bold hover:bg-gray-50">
+          Continue Shopping
+        </a>
+        <a href="account.html?section=orders" class="px-6 py-2.5 rounded-xl bg-[#ff3f6c] hover:bg-[#e6355f] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm">
+          View My Orders →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <script src="js/data-catalog.js?v=20261207-20"></script>
+  <script src="js/state-store.js?v=20261208-25"></script>
+  <script src="js/cart-checkout-module.js?v=20261208-25"></script>
+  <script>
+    async function initFullCheckoutPage() {
+      if (window.NakhraAPI && NakhraAPI.getUserToken()) {
+        try {
+          const authRes = await NakhraAPI.verifyUserSession();
+          if (authRes && authRes.user) {
+            NakhraAPI.setUserSession(NakhraAPI.getUserToken(), authRes.user);
+          }
+        } catch (e) {}
+      }
+
+      if (window.CatalogDataModule && typeof window.CatalogDataModule.loadProductsFromAdminApi === "function") {
+        await window.CatalogDataModule.loadProductsFromAdminApi();
+      }
+      if (window.CatalogDataModule && typeof window.CatalogDataModule.loadPromotionsFromAdminApi === "function") {
+        await window.CatalogDataModule.loadPromotionsFromAdminApi();
+      }
+
+      const validIds = new Set(PRODUCTS.map(p => String(p.id)));
+      state.cart = state.cart.filter(item => validIds.has(String(item.productId)));
+      saveCartStateToStorage();
+
+      const loginGate = document.getElementById("chk-page-login-gate");
+      const emptyBag = document.getElementById("chk-page-empty-bag");
+      const formEl = document.getElementById("full-checkout-form");
+      const userBadge = document.getElementById("chk-page-user-badge");
+
+      const isLoggedIn = Boolean(window.NakhraAPI && NakhraAPI.isLoggedIn());
+      if (!isLoggedIn) {
+        loginGate.classList.remove("hidden");
+        return;
+      }
+
+      const user = NakhraAPI.getUser();
+      if (userBadge && user && user.full_name) {
+        userBadge.textContent = `👤 ${user.full_name}`;
+        userBadge.classList.remove("hidden");
+      }
+
+      const totals = calculateCartTotals();
+      if (totals.totalItems === 0) {
+        emptyBag.classList.remove("hidden");
+        return;
+      }
+
+      const savedList = (user && Array.isArray(user.saved_addresses)) ? user.saved_addresses : [];
+      window.__chkSavedAddresses = savedList;
+      if (savedList.length > 0) {
+        const defIdx = savedList.findIndex(a => a && a.is_default);
+        const chosenIdx = defIdx >= 0 ? defIdx : 0;
+        applySavedAddressToCheckout(chosenIdx, false);
+        renderCheckoutSavedAddressBar(savedList, chosenIdx);
+      } else if (user) {
+        if (user.full_name) document.getElementById("chk-name").value = user.full_name;
+        if (user.phone) document.getElementById("chk-phone").value = user.phone;
+        if (user.city) document.getElementById("chk-city").value = user.city;
+      }
+
+      renderFullCheckoutSummary();
+      formEl.classList.remove("hidden");
+      checkCheckoutShiprocketPincode();
+    }
+
+    function applySavedAddressToCheckout(idx, notify = true) {
+      const list = window.__chkSavedAddresses || [];
+      const addr = list[idx];
+      if (!addr) return;
+      if (addr.name) document.getElementById("chk-name").value = addr.name;
+      if (addr.phone) document.getElementById("chk-phone").value = addr.phone;
+      if (addr.pincode) document.getElementById("chk-pincode").value = addr.pincode;
+      if (addr.city) document.getElementById("chk-city").value = addr.city;
+      if (addr.line) document.getElementById("chk-address").value = addr.line;
+
+      if (document.getElementById("chk-billing-same")?.checked) {
+        toggleBillingSameAsShipping(true);
+      }
+      renderCheckoutSavedAddressBar(list, idx);
+      checkCheckoutShiprocketPincode();
+      if (notify) {
+        showToast(`Shipping address filled from "${addr.label || 'Saved'}"`, "ADDRESS APPLIED");
+      }
+    }
+
+    function renderCheckoutSavedAddressBar(list, activeIdx) {
+      const bar = document.getElementById("chk-saved-addresses-bar");
+      if (!bar || !Array.isArray(list) || list.length === 0) return;
+      const activeAddr = list[activeIdx] || list[0];
+      bar.classList.remove("hidden");
+      bar.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="font-bold text-emerald-900">
+            ✓ Auto-filled from ${activeAddr.is_default ? 'Default' : 'Saved'} Address (${activeAddr.label || 'Home'})
+          </div>
+          <a href="account.html?section=addresses" class="font-extrabold text-[#ff3f6c] hover:underline">Manage Addresses →</a>
+        </div>
+        ${list.length > 1 ? `
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[11px] font-semibold text-gray-600 mr-1">Switch Saved Address:</span>
+            ${list.map((a, idx) => `
+              <button
+                type="button"
+                onclick="applySavedAddressToCheckout(${idx}, true)"
+                class="px-2.5 py-1 rounded-lg border text-[11px] font-bold transition-colors cursor-pointer ${
+                  idx === activeIdx
+                    ? 'bg-[#ff3f6c] text-white border-[#ff3f6c]'
+                    : 'bg-white text-gray-700 border-gray-300 hover:border-[#ff3f6c]'
+                }"
+              >
+                ${a.label || 'Address'}${a.is_default ? ' (Default)' : ''} — ${a.pincode || ''}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderFullCheckoutSummary() {
+      const totals = calculateCartTotals();
+      const countEl = document.getElementById("chk-summary-count");
+      const itemsEl = document.getElementById("chk-summary-items");
+      const breakdownEl = document.getElementById("chk-summary-breakdown");
+      if (countEl) countEl.textContent = `${totals.totalItems} ${totals.totalItems === 1 ? 'Item' : 'Items'}`;
+
+      if (itemsEl) {
+        itemsEl.innerHTML = state.cart.map(item => {
+          const p = PRODUCTS.find(x => x.id === item.productId);
+          if (!p) return "";
+          const unitPrice = getEffectivePrice(p);
+          return `
+            <div class="flex items-center gap-3">
+              <img src="${p.image}" alt="${p.shortTitle}" class="w-12 h-16 object-cover rounded-lg border border-gray-100 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-gray-900 truncate">${p.shortTitle}</div>
+                <div class="text-[11px] text-gray-500">Size: ${item.size} • Qty: ${item.qty}</div>
+                <div class="text-xs font-extrabold text-gray-900 mt-0.5">₹${(unitPrice * item.qty).toLocaleString('en-IN')}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (breakdownEl) {
+        breakdownEl.innerHTML = `
+          <div class="flex justify-between text-gray-600">
+            <span>Total MRP</span>
+            <span>₹${totals.totalMrp.toLocaleString('en-IN')}</span>
+          </div>
+          <div class="flex justify-between text-gray-600">
+            <span>Discount on MRP</span>
+            <span class="text-emerald-700 font-semibold">-₹${totals.mrpDiscount.toLocaleString('en-IN')}</span>
+          </div>
+          <div class="flex justify-between text-gray-600">
+            <span>Coupon (${state.appliedCoupon || 'None'})</span>
+            <span class="text-emerald-700 font-semibold">-₹${totals.couponDiscount.toLocaleString('en-IN')}</span>
+          </div>
+          ${totals.donationFee > 0 ? `<div class="flex justify-between text-gray-600"><span>Artisan Welfare</span><span>₹${totals.donationFee}</span></div>` : ''}
+          ${totals.giftWrapFee > 0 ? `<div class="flex justify-between text-gray-600"><span>Gift Wrap</span><span>₹${totals.giftWrapFee}</span></div>` : ''}
+          <div class="flex justify-between text-gray-600">
+            <span>Shipping Fee</span>
+            <span>${totals.shippingFee === 0 ? '<strong class="text-emerald-700">FREE</strong>' : `₹${totals.shippingFee}`}</span>
+          </div>
+          <div class="pt-2 border-t border-gray-200 flex justify-between items-baseline text-sm font-extrabold text-gray-900">
+            <span>Total Payable</span>
+            <span>₹${totals.finalPayable.toLocaleString('en-IN')}</span>
+          </div>
+        `;
+      }
+    }
+
+    async function handleFullPageOrderSubmit(event) {
+      event.preventDefault();
+      if (!window.NakhraAPI || !NakhraAPI.isLoggedIn()) {
+        showToast("Please login to continue", "LOGIN REQUIRED");
+        return;
+      }
+
+      const totals = calculateCartTotals();
+      if (totals.totalItems === 0) return;
+
+      const name = document.getElementById("chk-name").value.trim();
+      const phone = document.getElementById("chk-phone").value.trim();
+      const city = document.getElementById("chk-city").value.trim();
+      const address = document.getElementById("chk-address").value.trim();
+      const pincode = document.getElementById("chk-pincode").value.trim();
+
+      const billingSame = Boolean(document.getElementById("chk-billing-same")?.checked);
+      const billingName = billingSame ? name : (document.getElementById("chk-billing-name").value.trim() || name);
+      const billingPhone = billingSame ? phone : (document.getElementById("chk-billing-phone").value.trim() || phone);
+      const billingCity = billingSame ? city : (document.getElementById("chk-billing-city").value.trim() || city);
+      const billingAddress = billingSame ? address : (document.getElementById("chk-billing-address").value.trim() || address);
+      const billingPincode = billingSame ? pincode : (document.getElementById("chk-billing-pincode").value.trim() || pincode);
+
+      const payRadio = document.querySelector('input[name="pay-mode"]:checked');
+      const payMode = payRadio ? payRadio.value : "UPI";
+
+      const apiItems = state.cart.map(item => {
+        const p = PRODUCTS.find(x => x.id === item.productId);
+        return {
+          product_id: item.productId,
+          title: p ? p.shortTitle : item.productId,
+          image: p ? p.image : "",
+          quantity: item.qty,
+          size: item.size || "Free Size",
+          price: p ? getEffectivePrice(p) : 0
+        };
+      });
+
+      const submitBtn = document.getElementById("chk-submit-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Placing Order...";
+
+      try {
+        const user = NakhraAPI.getUser();
+        const apiOrder = await NakhraAPI.placeOrder({
+          customer_name: name,
+          customer_email: (user && user.email) ? user.email : "",
+          customer_phone: phone,
+          shipping_address: address,
+          city,
+          pincode,
+          billing_same: billingSame,
+          billing_name: billingName,
+          billing_phone: billingPhone,
+          billing_address: billingAddress,
+          billing_city: billingCity,
+          billing_pincode: billingPincode,
+          payment_method: payMode,
+          promo_code: state.appliedCoupon || "",
+          totalPaid: totals.finalPayable,
+          totalSaved: totals.totalSaved,
+          items: apiItems
+        });
+
+        const orderId = apiOrder.order_id || apiOrder.orderId || ("NJP-" + Math.floor(100000 + Math.random() * 900000));
+        const savedOrder = {
+          orderId,
+          date: apiOrder.date || ("Placed Today, " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })),
+          customer: name,
+          phone,
+          address: `${address}, ${city} - ${pincode}`,
+          payMode,
+          totalPaid: Number(apiOrder.total ?? totals.finalPayable),
+          totalSaved: Number(apiOrder.totalSaved ?? totals.totalSaved),
+          status: apiOrder.status || "Order Placed — Processing at Jaipur Hub",
+          shiprocket_order_id: apiOrder.shiprocket_order_id || "",
+          shipment_id: apiOrder.shipment_id || "",
+          awb_code: apiOrder.awb_code || "",
+          courier_name: apiOrder.courier_name || "",
+          tracking_url: apiOrder.tracking_url || "",
+          shipping_status: apiOrder.shipping_status || "",
+          items: apiItems.map(it => ({ title: it.title, image: it.image, size: it.size, qty: it.quantity, price: it.price }))
+        };
+
+        const cacheKey = user && user.id ? `NAKHRA_ORDERS_USER_${user.id}` : null;
+        if (cacheKey) {
+          try {
+            const list = JSON.parse(localStorage.getItem(cacheKey) || "[]");
+            list.unshift(savedOrder);
+            localStorage.setItem(cacheKey, JSON.stringify(list));
+          } catch (e) {}
+        }
+
+        state.cart = [];
+        saveCartStateToStorage();
+        if (window.CatalogDataModule && typeof window.CatalogDataModule.loadProductsFromAdminApi === "function") {
+          await window.CatalogDataModule.loadProductsFromAdminApi();
+        }
+
+        document.getElementById("full-checkout-form").classList.add("hidden");
+        const confSec = document.getElementById("chk-page-confirmation");
+        const confBody = document.getElementById("chk-conf-body");
+        const confSub = document.getElementById("chk-conf-subtitle");
+        const sr = apiOrder.shiprocket || null;
+
+        if (confSub && sr && sr.enabled) {
+          confSub.textContent = sr.booked ? "Order confirmed & booked with Shiprocket." : "Order confirmed in store; Shiprocket notice below.";
+        }
+
+        const srBlock = (sr && sr.enabled) ? (
+          sr.booked ? `
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1.5 text-emerald-950">
+              <div class="font-extrabold text-emerald-800">🚚 Shiprocket Shipment Created</div>
+              ${sr.shiprocket_order_id ? `<div>Shiprocket Order ID: <strong class="font-mono">${sr.shiprocket_order_id}</strong></div>` : ''}
+              ${sr.shipment_id ? `<div>Shipment ID: <strong class="font-mono">${sr.shipment_id}</strong></div>` : ''}
+              ${sr.courier_name ? `<div>Courier Partner: <strong>${sr.courier_name}</strong></div>` : ''}
+              ${sr.awb_code ? `<div>AWB Code: <strong class="font-mono">${sr.awb_code}</strong></div>` : ''}
+              ${sr.shipping_status ? `<div>Status: <strong>${sr.shipping_status}</strong></div>` : ''}
+              ${sr.tracking_url ? `<div class="pt-1"><a href="${sr.tracking_url}" target="_blank" class="font-extrabold text-[#ff3f6c] underline">Track Live on Shiprocket ↗</a></div>` : ''}
+            </div>
+          ` : `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+              <div class="font-extrabold">⚠️ Shiprocket Booking Notice</div>
+              <p class="mt-1">${sr.error || 'Could not book Shiprocket shipment automatically.'}</p>
+            </div>
+          `
+        ) : '';
+
+        confBody.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-1">
+              <div class="font-extrabold text-gray-900">📦 Shipping Address</div>
+              <div>${name} (${phone})</div>
+              <div class="text-gray-600">${address}, ${city} - ${pincode}</div>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-1">
+              <div class="font-extrabold text-gray-900">🧾 Billing Address</div>
+              <div>${billingName} (${billingPhone})</div>
+              <div class="text-gray-600">${billingAddress}, ${billingCity} - ${billingPincode}</div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-gray-50 border border-gray-200 flex flex-wrap items-center justify-between gap-2">
+            <div>Order ID: <strong class="font-mono text-gray-900">#${orderId}</strong></div>
+            <div>Paid: <strong class="text-gray-900">₹${savedOrder.totalPaid.toLocaleString('en-IN')}</strong> (${payMode})</div>
+          </div>
+          ${srBlock}
+        `;
+        confSec.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        showToast(err.message || "Order save failed. Please try again.", "ORDER NOT SAVED");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirm & Place Order →";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initFullCheckoutPage);
+  </script>
+</body>
+</html>
